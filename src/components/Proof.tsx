@@ -1,6 +1,8 @@
 import { ExternalLink, FileSearch, MessageSquareQuote } from "lucide-react";
 import { motion } from "framer-motion";
-import { certificates, recommendations } from "../data/portfolio";
+import { certificates, type Recommendation } from "../data/portfolio";
+import { useLanguage } from "../i18n/language";
+import { useContent } from "../i18n/useContent";
 import { assetPath } from "../utils/assets";
 import { fadeUp, staggerContainer, viewportOnce } from "../utils/motion";
 import { SectionHeader } from "./SectionHeader";
@@ -17,6 +19,7 @@ function certificateThumb(path: string) {
 }
 
 function CertificateCard({ certificate }: { certificate: (typeof certificates)[number] }) {
+  const { t } = useLanguage();
   const href = certificate.file ? assetPath(certificate.file) : certificate.credentialUrl;
   // An explicit preview wins (used when `file` is a PDF); otherwise the file
   // itself is the picture when it is an image.
@@ -28,13 +31,13 @@ function CertificateCard({ certificate }: { certificate: (typeof certificates)[n
         <img
           className="certificate-sheet__image"
           src={assetPath(certificateThumb(preview))}
-          alt={`${certificate.title} certificate`}
+          alt={t.proof.certificateAlt(certificate.title)}
           decoding="async"
         />
       ) : (
         <div className="certificate-sheet__fallback">
           <FileSearch size={22} aria-hidden="true" />
-          <span>Add certificate file</span>
+          <span>{t.proof.addCertificate}</span>
         </div>
       )}
     </>
@@ -47,7 +50,7 @@ function CertificateCard({ certificate }: { certificate: (typeof certificates)[n
         href={href}
         target="_blank"
         rel="noreferrer"
-        aria-label={`View ${certificate.title} certificate`}
+        aria-label={t.proof.viewCertificate(certificate.title)}
         title={`${certificate.issuer} - ${certificate.title}`}
       >
         {content}
@@ -65,8 +68,9 @@ function CertificateCard({ certificate }: { certificate: (typeof certificates)[n
 function RecommendationCard({
   recommendation,
 }: {
-  recommendation: (typeof recommendations)[number];
+  recommendation: Recommendation;
 }) {
+  const { t } = useLanguage();
   const initials = recommendation.name
     .split(" ")
     .map((part) => part[0])
@@ -84,7 +88,7 @@ function RecommendationCard({
         <img
           className="recommendation-avatar"
           src={assetPath(recommendation.image)}
-          alt={`${recommendation.name} profile`}
+          alt={t.proof.profilePhoto(recommendation.name)}
         />
       ) : (
         <div className="recommendation-avatar" aria-hidden="true">
@@ -102,7 +106,7 @@ function RecommendationCard({
         <blockquote>
           <MessageSquareQuote size={16} aria-hidden="true" />
           <span>
-            {recommendation.quote || "Quote pending: add the exact recommendation text before publishing."}
+            {recommendation.quote || t.proof.quotePending}
           </span>
         </blockquote>
         <span>{recommendation.role}</span>
@@ -112,6 +116,8 @@ function RecommendationCard({
 }
 
 export function Proof() {
+  const { t } = useLanguage();
+  const { recommendations } = useContent();
   const certificateLoop = [...certificates, ...certificates];
   const recommendationLoop = [...recommendations, ...recommendations];
   const certificateMotion = {
@@ -148,17 +154,17 @@ export function Proof() {
     >
       <SectionHeader
         id="proof-title"
-        title="Proof that travels lightly."
-        description="A quiet stream of verified work and kind words, drifting across the page without taking over."
+        title={t.proof.title}
+        description={t.proof.description}
       />
 
       <motion.div className="proof-carousel-stack" variants={staggerContainer}>
         <motion.article
           className="proof-carousel-panel proof-carousel-panel--floating"
           variants={fadeUp}
-          aria-label="Certificates carousel"
+          aria-label={t.proof.certificates}
         >
-          <div className="proof-carousel-wrap" aria-label="Certificates carousel">
+          <div className="proof-carousel-wrap" aria-label={t.proof.certificates}>
             <motion.div
               className="proof-carousel-track proof-carousel-track--left"
               animate={certificateMotion}
@@ -177,9 +183,9 @@ export function Proof() {
         <motion.article
           className="proof-carousel-panel proof-carousel-panel--floating"
           variants={fadeUp}
-          aria-label="Recommendations carousel"
+          aria-label={t.proof.recommendations}
         >
-          <div className="proof-carousel-wrap" aria-label="Recommendations carousel">
+          <div className="proof-carousel-wrap" aria-label={t.proof.recommendations}>
             <motion.div
               className="proof-carousel-track proof-carousel-track--right"
               animate={recommendationMotion}

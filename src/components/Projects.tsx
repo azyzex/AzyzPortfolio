@@ -1,7 +1,9 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { useState } from "react";
-import { projects, socialLinks, type LinkItem, type Project } from "../data/portfolio";
+import { socialLinks, type LinkItem, type Project } from "../data/portfolio";
+import { useLanguage } from "../i18n/language";
+import { useContent } from "../i18n/useContent";
 import { assetPath } from "../utils/assets";
 import { projectHref, routes } from "../utils/router";
 import { fadeUp, softScale, spring, staggerContainer, viewportOnce } from "../utils/motion";
@@ -9,8 +11,10 @@ import { CardVideo } from "./CardVideo";
 import { SectionHeader } from "./SectionHeader";
 
 function ProjectLink({ link }: { link: LinkItem }) {
+  const { t } = useLanguage();
+
   if (!link.href || link.status === "coming-soon") {
-    return <span className="project-link project-link--muted">{link.label} soon</span>;
+    return <span className="project-link project-link--muted">{t.common.soon(link.label)}</span>;
   }
 
   return (
@@ -33,6 +37,7 @@ function WorkPiece({ project, index }: { project: Project; index: number }) {
   // Same hover preview as the archive cards (and, like there, not gated on
   // reduced motion: it only plays because the visitor pointed at it).
   const [hovered, setHovered] = useState(false);
+  const { t } = useLanguage();
 
   return (
     <motion.article
@@ -42,7 +47,7 @@ function WorkPiece({ project, index }: { project: Project; index: number }) {
       <motion.a
         className="work-media"
         href={projectHref(project.slug)}
-        aria-label={`${project.title} — open in the projects page`}
+        aria-label={t.projects.openInArchive(project.title)}
         variants={softScale}
         whileHover={{ y: -8, rotate: index % 2 ? -0.6 : 0.6 }}
         onPointerEnter={(event) => event.pointerType === "mouse" && setHovered(true)}
@@ -53,7 +58,7 @@ function WorkPiece({ project, index }: { project: Project; index: number }) {
         {project.image ? (
           <img
             src={assetPath(project.image)}
-            alt={`${project.title} screenshot`}
+            alt={t.common.screenshot(project.title)}
             loading="lazy"
             decoding="async"
           />
@@ -61,7 +66,7 @@ function WorkPiece({ project, index }: { project: Project; index: number }) {
           <div className="work-placeholder">
             <Icon size={42} aria-hidden="true" />
             <strong>{project.title}</strong>
-            <span>Add screenshot</span>
+            <span>{t.projects.addScreenshot}</span>
             <code>{project.assetHint}</code>
           </div>
         )}
@@ -74,7 +79,7 @@ function WorkPiece({ project, index }: { project: Project; index: number }) {
           <a href={projectHref(project.slug)}>{project.title}</a>
         </h3>
         <p>{project.summary}</p>
-        <div className="skill-tags skill-tags--compact" aria-label={`${project.title} technologies`}>
+        <div className="skill-tags skill-tags--compact" aria-label={t.common.technologies(project.title)}>
           {project.tech.slice(0, 5).map((tech) => (
             <span key={tech}>{tech}</span>
           ))}
@@ -90,6 +95,8 @@ function WorkPiece({ project, index }: { project: Project; index: number }) {
 }
 
 export function Projects() {
+  const { t } = useLanguage();
+  const { projects } = useContent();
   const featured = projects.filter((project) => project.featured).slice(0, 4);
   const github = socialLinks.find((link) => link.label === "GitHub");
 
@@ -106,8 +113,8 @@ export function Projects() {
       <div className="section-heading-row">
         <SectionHeader
           id="projects-title"
-          title="Selected work, shaped like product stories."
-          description="A few selected products, shown large and up close — the work I'm most proud of."
+          title={t.projects.title}
+          description={t.projects.description}
         />
         {github?.href ? (
           <motion.a
@@ -118,7 +125,7 @@ export function Projects() {
             whileHover={{ y: -2 }}
             transition={spring}
           >
-            View GitHub
+            {t.projects.viewGithub}
             <ArrowUpRight size={15} aria-hidden="true" />
           </motion.a>
         ) : null}
@@ -138,7 +145,7 @@ export function Projects() {
           whileTap={{ scale: 0.98 }}
           transition={spring}
         >
-          See all {projects.length} projects
+          {t.projects.seeAll(projects.length)}
           <ArrowRight size={17} aria-hidden="true" />
         </motion.a>
       </motion.div>

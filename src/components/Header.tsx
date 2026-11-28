@@ -1,12 +1,17 @@
 import { Menu, X } from "lucide-react";
 import { motion } from "framer-motion";
 import { useState } from "react";
-import { cv, navItems, profile } from "../data/portfolio";
+import { cv } from "../data/portfolio";
+import { useLanguage } from "../i18n/language";
+import { useContent } from "../i18n/useContent";
 import { assetPath } from "../utils/assets";
 import { spring } from "../utils/motion";
+import { LanguageSwitch } from "./LanguageSwitch";
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const { t } = useLanguage();
+  const { navItems, profile } = useContent();
 
   return (
     <motion.header
@@ -15,14 +20,14 @@ export function Header() {
       animate={{ opacity: 1, y: 0 }}
       transition={spring}
     >
-      <motion.a className="brand" href="#top" aria-label="Back to top" whileHover={{ y: -1 }}>
+      <motion.a className="brand" href="#top" aria-label={t.nav.backToTop} whileHover={{ y: -1 }}>
         <span className="brand-mark" aria-hidden="true">
           A
         </span>
         <span>{profile.shortName}</span>
       </motion.a>
 
-      <nav className={`nav ${open ? "nav--open" : ""}`} aria-label="Primary">
+      <nav className={`nav ${open ? "nav--open" : ""}`} aria-label={t.nav.primary}>
         {navItems.map((item) => (
           <motion.a
             key={item.href}
@@ -37,6 +42,7 @@ export function Header() {
       </nav>
 
       <div className="header-actions">
+        <LanguageSwitch />
         <motion.a
           className="resume-link"
           href={assetPath(cv.href)}
@@ -45,12 +51,12 @@ export function Header() {
           whileHover={{ y: -1 }}
           transition={spring}
         >
-          Resume
+          {t.common.resume}
         </motion.a>
         <motion.button
           className="menu-button"
           type="button"
-          aria-label={open ? "Close navigation" : "Open navigation"}
+          aria-label={open ? t.nav.close : t.nav.open}
           aria-expanded={open}
           onClick={() => setOpen((current) => !current)}
           whileTap={{ scale: 0.96 }}

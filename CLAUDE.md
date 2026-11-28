@@ -81,10 +81,14 @@ content, edit this file, not the components. Key exports:
 - `navItems` — header navigation (Header imports it).
 - `techItems` — the flat tech list in the Skills marquee (devicon CDN logos,
   per-item `accent` colour).
-- `projects: Project[]` — 19 projects, newest first. All have a 16:10 WebP
+- `projects: Project[]` — 20 projects, newest first. All have a 16:10 WebP
   `image`. `featured: true` ones surface on the home page (**only the first 4
   featured** are shown, in array order). Aziz chose them on 2026-10-04:
   Rehearsal, The Roof, Printed Feeling, TunIA. Optional `video` — see "Project videos" below.
+- `footnotes: Footnote[]` — small, basic or unfinished work (Master's labs, course
+  projects, a hackathon prototype) that Aziz wants shown but not as project
+  cards. Rendered only in the archive's footnotes dialog. Links go to the
+  LinkedIn post where its URL was found, else to his LinkedIn activity page.
 - `certificates` (29), `recommendations` (6), `socialLinks`. A certificate's
   `file` is what the card links to; when that's a PDF, `image` supplies the card
   preview (e.g. the 20 Anthropic Academy certificates are ONE entry: a 5×4
@@ -99,10 +103,46 @@ content, edit this file, not the components. Key exports:
 Types (`LinkItem`, `Project`, `TimelineItem`, `Certificate`, `Recommendation`,
 `TechItem`) are defined in the same file.
 
+### Languages: English / French (`src/i18n/`)
+
+The whole site switches between English and French with the EN | FR pill in
+the header (`LanguageSwitch.tsx`). **Every new string or content field needs
+both languages.**
+
+- `language.ts` — the `languages` list and `useLanguage()` → `{ lang, setLang, t }`.
+- `LanguageProvider.tsx` (wraps App in main.tsx) — remembers the choice in
+  localStorage (`portfolio-lang`), otherwise follows the browser (any `fr-*`
+  locale → French), and sets `<html lang>` and the tab title.
+- `ui.ts` — all interface text. `fr` is typed as `UiStrings` (the shape of
+  `en`), so a string added to `en` but not `fr` fails the build. Strings that
+  embed a value are small functions (`seeAll(count)`).
+- `content.fr.ts` — French content, layered over portfolio.ts (which stays
+  English and the source of truth): `projectsFr` keyed by project `slug`,
+  `footnotesFr` by footnote `id`, plus profile, course, link labels
+  (`linkLabelsFr`) and plain-word tags (`tagsFr`). Product names and measured
+  numbers are kept as is. Recommendation quotes and roles, and certificate
+  titles, are NOT translated (they are other people's / issuers' own words).
+- `useContent.ts` — components read content through `useContent()`, which
+  returns profile, navItems, projects, footnotes, recommendations and course in
+  the current language. It also translates the free-form dates
+  (`Aug 2026 - Sep 2026` → `août 2026 – sept. 2026`, `Present` →
+  `aujourd'hui`, `Jun 26, 2026` → `26 juin 2026`). Anything without a French
+  entry falls back to English, and `npm run dev` warns in the console which
+  ones are missing.
+- To add a project: add it to portfolio.ts as before, then its
+  `{ category, summary, details, role }` under its slug in `projectsFr`. Same
+  for a footnote (it needs an `id`). A new plain-word tag or link label goes in
+  `tagsFr` / `linkLabelsFr`.
+- To add a language: add its code to `languages`, a dictionary in ui.ts, a
+  content file like content.fr.ts, and branch on it in useContent.ts.
+- Not translated: `public/privacy.html` and the static OG/meta tags in
+  index.html (link-preview crawlers read those once, in English).
+
 ### Components (`src/components/`)
 
-- `Header.tsx` — sticky pill nav + Resume link; mobile hamburger toggles
-  `.nav--open`.
+- `Header.tsx` — sticky pill nav, EN | FR switch, Resume link; mobile
+  hamburger toggles `.nav--open` (the Resume pill is hidden at ≤560px; the hero
+  and contact sections carry it there).
 - `Hero.tsx` — "Hi, I'm Aziz." headline, role, intro, View work / Resume.
 - `About.tsx` — bio copy beside a tilted polaroid photo with a
   "currently doing master's" sticky note.
@@ -117,7 +157,11 @@ Types (`LinkItem`, `Project`, `TimelineItem`, `Certificate`, `Recommendation`,
   incomplete last row is always centred; `--archive-cols` (3/2/1 at >1060 /
   ≤1060 / ≤700px) sets the card width. A `#/projects/<slug>` hash opens that
   dialog on arrival and scrolls its card into view behind it; closing it
-  `replaceState`s back to `#/projects` and focuses the card. Cards with a `video` play it on hover, and their dialog
+  `replaceState`s back to `#/projects` and focuses the card. Below the grid, a
+  tilted yellow sticky note (`.footnotes-card`, the whole note is the button,
+  previewing the first 4 titles) opens `FootnotesDialog`: one tilted, taped note
+  listing `footnotes`. Both dialogs share `useDialogBehaviour` (scroll lock,
+  Escape, focus in and back). Cards with a `video` play it on hover, and their dialog
   pages between image and video (see below).
 - `Proof.tsx` — two infinite marquees: certificates and recommendations.
   Durations are computed from item count × per-card travel constants

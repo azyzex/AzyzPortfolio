@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import type { CSSProperties } from "react";
 import { techItems } from "../data/portfolio";
+import { useLanguage } from "../i18n/language";
 import { fadeUp, staggerContainer, viewportOnce } from "../utils/motion";
 import { SectionHeader } from "./SectionHeader";
 
@@ -15,6 +16,8 @@ const techCarouselTransition = (rowIndex: number) => ({
 });
 
 export function SkillsTimeline() {
+  const { t } = useLanguage();
+
   return (
     <motion.section
       className="section skills-section"
@@ -27,12 +30,12 @@ export function SkillsTimeline() {
     >
         <SectionHeader
           id="skills-title"
-          title="Tech & tools I use."
-          description="The languages, frameworks, and tools I reach for across web, mobile, AI, and connected systems."
+          title={t.skills.title}
+          description={t.skills.description}
           align="center"
         />
 
-        <motion.div className="tech-cloud tech-marquee-cloud" variants={fadeUp} aria-label="Technology stack">
+        <motion.div className="tech-cloud tech-marquee-cloud" variants={fadeUp} aria-label={t.skills.stack}>
           {techRows.map((row, rowIndex) => {
             const rowMotion = rowIndex % 2 === 0 ? { x: ["0%", "-50%"] } : { x: ["-50%", "0%"] };
             return (

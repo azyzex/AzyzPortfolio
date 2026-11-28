@@ -81,6 +81,19 @@ export type Certificate = {
   status: "needs-file" | "verified";
 };
 
+/** Small, unfinished or course-sized work: shown in the archive's footnotes
+ * dialog rather than as a project card. */
+export type Footnote = {
+  /** Stable key, used to find the translation in src/i18n/content.*.ts */
+  id: string;
+  title: string;
+  context: string;
+  date: string;
+  note: string;
+  tech: string[];
+  link?: LinkItem;
+};
+
 export type Recommendation = {
   name: string;
   role: string;
@@ -413,7 +426,7 @@ export const projects: Project[] = [
     ],
     links: [
       { label: "GitHub", href: "https://github.com/azyzex/ha-storage-platform", status: "available" },
-      { label: "LinkedIn", status: "coming-soon" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/feed/update/urn:li:activity:7532449396991467521/", status: "available" },
     ],
     image: "assets/projects/ha-storage-platform/ha-storage-platform-hero.webp",
     video: "assets/projects/ha-storage-platform/ha-storage-platform-preview",
@@ -898,6 +911,84 @@ export const projects: Project[] = [
     assetHint: "public/assets/projects/lora-monitoring/",
   },
 ];
+
+// Newest first. Linked to the LinkedIn post where one could be found; the
+// older ones point at the activity page.
+export const footnotes: Footnote[] = [
+  {
+    id: "swarm-failover",
+    title: "Pulling the plug on a Swarm cluster",
+    context: "Personal lab",
+    date: "Nov 2026",
+    note: "A 3-node Docker Swarm behind two Nginx load balancers sharing a Keepalived floating IP, built with Ansible. I cut the power to the main node under 100 req/s of k6 load: the first run lost 31.6% of requests while the cluster still reported 6/6 healthy replicas. After two fixes, service came back in 5.8 s with 99.6% of requests served.",
+    tech: ["Docker Swarm", "Nginx", "Keepalived", "Ansible", "k6"],
+    link: { label: "LinkedIn post", href: "https://www.linkedin.com/feed/update/urn:li:ugcPost:7529895008859193344/", status: "available" },
+  },
+  {
+    id: "robot-wear",
+    title: "Catching robot wear before it breaks",
+    context: "Advanced AI Concepts course · with Salsabil Haj Rejeb",
+    date: "Nov 2026",
+    note: "Real UR3 robot-arm data combined with NASA bearing run-to-failure curves into 12 simulated robots, each going from new to broken. The best model warned about 110 cycles before a repair was needed on robots it had never seen.",
+    tech: ["Python", "Machine learning", "Predictive maintenance"],
+    link: { label: "LinkedIn post", href: "https://www.linkedin.com/feed/update/urn:li:ugcPost:7532453762251173888/", status: "available" },
+  },
+  {
+    id: "sanad",
+    title: "SANAD",
+    context: "Hack4Justice · 24-hour hackathon · 2nd place",
+    date: "2026",
+    note: "A prototype that keeps a small business's side of a deal in order from the day it's signed, so if a client stops paying, the evidence file is already complete. Built in 24 hours with Anis Dakhlaoui, Bedis Bensaid and Ahmed S.",
+    tech: ["Hackathon prototype", "Legal tech"],
+    link: { label: "LinkedIn", href: "https://www.linkedin.com/in/mohamed-aziz-guenni/recent-activity/all/", status: "available" },
+  },
+  {
+    id: "swarm-orchestration",
+    title: "Docker Swarm orchestration",
+    context: "Master's mini-project",
+    date: "2025 - 2026",
+    note: "A Swarm cluster with an overlay network running a multi-service app scaled to 5 replicas, with configuration moved into Docker Secrets.",
+    tech: ["Docker Swarm", "Overlay networks", "Docker Secrets"],
+    link: { label: "Report on LinkedIn", href: "https://www.linkedin.com/in/mohamed-aziz-guenni/recent-activity/documents/", status: "available" },
+  },
+  {
+    id: "pentesting",
+    title: "Basic pentesting",
+    context: "Master's mini-project · TryHackMe CTF",
+    date: "2025 - 2026",
+    note: "Recon and enumeration from the attacker's side: Nmap scans, shared files and Gobuster for hidden paths, until the clues added up to valid credentials.",
+    tech: ["Nmap", "Gobuster", "Enumeration"],
+    link: { label: "Report on LinkedIn", href: "https://www.linkedin.com/in/mohamed-aziz-guenni/recent-activity/documents/", status: "available" },
+  },
+  {
+    id: "diffserv-qos",
+    title: "DiffServ QoS under congestion",
+    context: "Master's mini-project",
+    date: "2025 - 2026",
+    note: "A small virtual network where voice and video were marked with DSCP and prioritised over bulk data, then measured under deliberate congestion.",
+    tech: ["DiffServ", "DSCP", "iperf3", "tc", "tcpdump"],
+    link: { label: "Report on LinkedIn", href: "https://www.linkedin.com/in/mohamed-aziz-guenni/recent-activity/documents/", status: "available" },
+  },
+  {
+    id: "ldap-file-server",
+    title: "Centralised file server with LDAP",
+    context: "Master's mini-project · with Salsabil Haj Rejeb",
+    date: "2025 - 2026",
+    note: "LDAP, Samba and DNS working together for central user management and shared files, plus HTTPS web access, automated backups and monitoring.",
+    tech: ["LDAP", "Samba", "DNS", "HTTPS"],
+    link: { label: "Report on LinkedIn", href: "https://www.linkedin.com/in/mohamed-aziz-guenni/recent-activity/documents/", status: "available" },
+  },
+  {
+    id: "iis-https",
+    title: "Securing an IIS web server",
+    context: "Master's mini-project",
+    date: "2025 - 2026",
+    note: "A demo site deployed on Windows Server with IIS, then moved to HTTPS with a self-signed certificate. Simple, but it made the case for real certificate authorities very clearly.",
+    tech: ["Windows Server", "IIS", "TLS"],
+    link: { label: "Report on LinkedIn", href: "https://www.linkedin.com/in/mohamed-aziz-guenni/recent-activity/documents/", status: "available" },
+  },
+];
+
 
 export const experience: TimelineItem[] = [
   {

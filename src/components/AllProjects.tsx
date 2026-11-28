@@ -1,5 +1,6 @@
 import {
   ArrowLeft,
+  ArrowRight,
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
@@ -8,8 +9,10 @@ import {
   X,
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { projects, type Project } from "../data/portfolio";
+import { type RefObject, useCallback, useEffect, useRef, useState } from "react";
+import { type Project } from "../data/portfolio";
+import { useLanguage } from "../i18n/language";
+import { useContent } from "../i18n/useContent";
 import { assetPath } from "../utils/assets";
 import { fadeUp, softScale, spring, staggerContainer } from "../utils/motion";
 import { readProjectSlug, routes } from "../utils/router";
@@ -17,12 +20,13 @@ import { CardVideo, VideoSources } from "./CardVideo";
 
 function ProjectMedia({ project, large }: { project: Project; large?: boolean }) {
   const Icon = project.icon;
+  const { t } = useLanguage();
 
   if (project.image) {
     return (
       <img
         src={assetPath(project.image)}
-        alt={`${project.title} screenshot`}
+        alt={t.common.screenshot(project.title)}
         loading="lazy"
         decoding="async"
       />
@@ -39,6 +43,7 @@ function ProjectMedia({ project, large }: { project: Project; large?: boolean })
 
 function ArchiveCard({ project, onOpen }: { project: Project; onOpen: () => void }) {
   const [hovered, setHovered] = useState(false);
+  const { t } = useLanguage();
   // Deliberately NOT gated on prefers-reduced-motion: playback only ever
   // starts because the visitor pointed at the card, which is their choice.
 
@@ -57,7 +62,7 @@ function ArchiveCard({ project, onOpen }: { project: Project; onOpen: () => void
       onPointerLeave={() => setHovered(false)}
       onFocus={() => setHovered(true)}
       onBlur={() => setHovered(false)}
-      aria-label={`${project.title} — view details`}
+      aria-label={t.archive.viewDetails(project.title)}
     >
       <span className="archive-card__media">
         <ProjectMedia project={project} />
@@ -78,7 +83,7 @@ function ArchiveCard({ project, onOpen }: { project: Project; onOpen: () => void
         </span>
 
         <span className="archive-card__cue">
-          Read the story
+          {t.archive.readStory}
           <ArrowUpRight size={14} aria-hidden="true" />
         </span>
       </span>
@@ -101,9 +106,10 @@ function MediaGallery({ project, video }: { project: Project; video: string }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [page, setPage] = useState(0);
   const pageRef = useRef(0);
+  const { t } = useLanguage();
   const pages = [
-    { label: "Image", icon: ImageIcon },
-    { label: "Video", icon: Play },
+    { key: "image", label: t.archive.image, icon: ImageIcon },
+    { key: "video", label: t.archive.video, icon: Play },
   ];
   const last = pages.length - 1;
 
@@ -163,7 +169,7 @@ function MediaGallery({ project, video }: { project: Project; video: string }) {
               playsInline
               preload="metadata"
               tabIndex={page === 1 ? 0 : -1}
-              aria-label={`${project.title} video`}
+              aria-label={t.archive.videoLabel(project.title)}
             >
               <VideoSources base={video} />
             </video>
@@ -171,21 +177,21 @@ function MediaGallery({ project, video }: { project: Project; video: string }) {
         </div>
       </div>
 
-      <div className="media-gallery__pager" role="group" aria-label="Media">
+      <div className="media-gallery__pager" role="group" aria-label={t.archive.media}>
         <button
           type="button"
           className="media-gallery__arrow"
           onClick={() => goTo(page - 1)}
           disabled={page === 0}
-          aria-label="Previous"
+          aria-label={t.archive.previous}
         >
           <ChevronLeft size={17} aria-hidden="true" />
         </button>
 
         <div className="media-gallery__tabs">
-          {pages.map(({ label, icon: TabIcon }, index) => (
+          {pages.map(({ key, label, icon: TabIcon }, index) => (
             <button
-              key={label}
+              key={key}
               type="button"
               className={`media-gallery__tab${page === index ? " is-active" : ""}`}
               onClick={() => goTo(index)}
@@ -202,7 +208,7 @@ function MediaGallery({ project, video }: { project: Project; video: string }) {
           className="media-gallery__arrow"
           onClick={() => goTo(page + 1)}
           disabled={page === last}
-          aria-label="Next"
+          aria-label={t.archive.next}
         >
           <ChevronRight size={17} aria-hidden="true" />
         </button>
@@ -211,9 +217,12 @@ function MediaGallery({ project, video }: { project: Project; video: string }) {
   );
 }
 
-function ProjectDialog({ project, onClose }: { project: Project; onClose: () => void }) {
-  const dialogRef = useRef<HTMLDivElement>(null);
-
+/**
+ * What every archive dialog needs: lock the page scroll (without a layout
+ * jump), move focus into the dialog, close on Escape, and hand focus back to
+ * whatever opened it.
+ */
+function useDialogBehaviour(onClose: () => void, focusRef: RefObject<HTMLElement | null>) {
   useEffect(() => {
     const previouslyFocused = document.activeElement as HTMLElement | null;
     const { overflow, paddingRight } = document.body.style;
@@ -225,7 +234,7 @@ function ProjectDialog({ project, onClose }: { project: Project; onClose: () => 
       document.body.style.paddingRight = `${scrollbar}px`;
     }
 
-    dialogRef.current?.focus();
+    focusRef.current?.focus();
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -243,7 +252,13 @@ function ProjectDialog({ project, onClose }: { project: Project; onClose: () => 
       // a plain focus() would yank the page back to wherever the card sits.
       previouslyFocused?.focus({ preventScroll: true });
     };
-  }, [onClose]);
+  }, [onClose, focusRef]);
+}
+
+function ProjectDialog({ project, onClose }: { project: Project; onClose: () => void }) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const { t } = useLanguage();
+  useDialogBehaviour(onClose, dialogRef);
 
   return (
     <motion.div
@@ -284,7 +299,7 @@ function ProjectDialog({ project, onClose }: { project: Project; onClose: () => 
           <button
             className="project-modal__close"
             type="button"
-            aria-label="Close"
+            aria-label={t.common.close}
             onClick={onClose}
           >
             <X size={17} aria-hidden="true" />
@@ -299,12 +314,12 @@ function ProjectDialog({ project, onClose }: { project: Project; onClose: () => 
             <p className="project-modal__body">{project.details}</p>
 
             <div className="project-modal__block">
-              <h3>What I did</h3>
+              <h3>{t.archive.whatIDid}</h3>
               <p>{project.role}</p>
             </div>
 
             <div className="project-modal__block">
-              <h3>Built with</h3>
+              <h3>{t.archive.builtWith}</h3>
               <div className="skill-tags">
                 {project.tech.map((tech) => (
                   <span key={tech}>{tech}</span>
@@ -330,7 +345,7 @@ function ProjectDialog({ project, onClose }: { project: Project; onClose: () => 
                     key={link.label}
                     className="project-modal__link project-modal__link--muted"
                   >
-                    {link.label} soon
+                    {t.common.soon(link.label)}
                   </span>
                 ),
               )}
@@ -342,11 +357,99 @@ function ProjectDialog({ project, onClose }: { project: Project; onClose: () => 
   );
 }
 
+/**
+ * The small stuff: course labs, a hackathon prototype, experiments. Real work,
+ * but not portfolio pieces, so they live behind a button as one long note
+ * rather than as cards in the grid.
+ */
+function FootnotesDialog({ onClose }: { onClose: () => void }) {
+  const noteRef = useRef<HTMLDivElement>(null);
+  const { t } = useLanguage();
+  const { footnotes } = useContent();
+  useDialogBehaviour(onClose, noteRef);
+
+  return (
+    <motion.div
+      className="project-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="footnotes-title"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      onClick={onClose}
+    >
+      <motion.div
+        className="project-note footnotes-note"
+        ref={noteRef}
+        tabIndex={-1}
+        initial={{ opacity: 0, y: 22, scale: 0.97 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: 14, scale: 0.97 }}
+        transition={spring}
+        onClick={(event) => event.stopPropagation()}
+      >
+        <button className="project-modal__close" type="button" aria-label={t.common.close} onClick={onClose}>
+          <X size={17} aria-hidden="true" />
+        </button>
+
+        <div className="project-modal__scroll footnotes-scroll">
+          <p className="project-modal__meta">{t.footnotes.dialogKicker}</p>
+          <h2 id="footnotes-title">{t.footnotes.dialogTitle}</h2>
+          <p className="project-modal__lead">
+            {t.footnotes.dialogLead}
+          </p>
+
+          <ol className="footnotes-list">
+            {footnotes.map((footnote, index) => (
+              <li key={footnote.id} className="footnote">
+                <span className="footnote__number" aria-hidden="true">
+                  {index + 1}
+                </span>
+                <div>
+                  <h3>{footnote.title}</h3>
+                  <p className="footnote__meta">
+                    {footnote.context} · {footnote.date}
+                  </p>
+                  <p className="footnote__note">{footnote.note}</p>
+                  <div className="footnote__foot">
+                    <div className="skill-tags skill-tags--compact">
+                      {footnote.tech.map((tech) => (
+                        <span key={tech}>{tech}</span>
+                      ))}
+                    </div>
+                    {footnote.link?.href ? (
+                      <a
+                        className="footnote__link"
+                        href={footnote.link.href}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {footnote.link.label}
+                        <ArrowUpRight size={14} aria-hidden="true" />
+                      </a>
+                    ) : null}
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+}
+
 export function AllProjects() {
+  const { t } = useLanguage();
+  const { projects, footnotes } = useContent();
   // A `#/projects/<slug>` link (the home page's featured work) arrives with
   // that project's dialog already open.
   const [openSlug, setOpenSlug] = useState<string | null>(() => readProjectSlug());
   const active = projects.find((project) => project.slug === openSlug) ?? null;
+  const [footnotesOpen, setFootnotesOpen] = useState(false);
+  // Stable, because useDialogBehaviour re-runs its setup when onClose changes.
+  const closeFootnotes = useCallback(() => setFootnotesOpen(false), []);
 
   useEffect(() => {
     const handleHashChange = () => setOpenSlug(readProjectSlug());
@@ -396,17 +499,16 @@ export function AllProjects() {
     >
       <motion.a className="archive-back" href="#projects" variants={fadeUp}>
         <ArrowLeft size={15} aria-hidden="true" />
-        Back to home
+        {t.archive.back}
       </motion.a>
 
       <motion.div className="archive-head" variants={fadeUp}>
-        <p className="section-kicker">The full archive</p>
+        <p className="section-kicker">{t.archive.kicker}</p>
         <h1 id="archive-title">
-          Everything I've <em>built.</em>
+          {t.archive.titleStart} <em>{t.archive.titleEm}</em>
         </h1>
         <p>
-          {projects.length} projects — web platforms, mobile apps, AI tools, real-time systems,
-          developer tooling, and connected hardware. Open any card for the full story.
+          {t.archive.intro(projects.length)}
         </p>
       </motion.div>
 
@@ -420,13 +522,50 @@ export function AllProjects() {
         ))}
       </motion.div>
 
-      <motion.p className="archive-foot" variants={softScale}>
-        Older coursework and experiments live on{" "}
-        <a href="https://github.com/azyzex" target="_blank" rel="noreferrer">
-          GitHub
-        </a>
-        .
-      </motion.p>
+      <motion.div className="archive-foot" variants={softScale}>
+        {/* A sticky note stuck under the grid. The whole note is the button;
+            the tilt lives in framer because it owns this element's transform. */}
+        <motion.button
+          className="footnotes-card"
+          type="button"
+          onClick={() => setFootnotesOpen(true)}
+          style={{ rotate: -1.8 }}
+          whileHover={{ y: -6, rotate: -0.6 }}
+          whileTap={{ scale: 0.98 }}
+          transition={spring}
+          aria-label={t.footnotes.cardLabel(footnotes.length)}
+        >
+          <span className="footnotes-card__kicker">
+            <span className="footnotes-card__mark" aria-hidden="true">
+              *
+            </span>
+            {t.footnotes.cardKicker(footnotes.length)}
+          </span>
+          <span className="footnotes-card__title">{t.footnotes.cardTitle}</span>
+          <span className="footnotes-card__peek" aria-hidden="true">
+            {footnotes.slice(0, 4).map((footnote, index) => (
+              <span key={footnote.id}>
+                <b>{index + 1}</b>
+                {footnote.title}
+              </span>
+            ))}
+            {footnotes.length > 4 ? (
+              <span className="footnotes-card__more">{t.footnotes.more(footnotes.length - 4)}</span>
+            ) : null}
+          </span>
+          <span className="footnotes-card__cta">
+            {t.footnotes.cta}
+            <ArrowRight size={16} aria-hidden="true" />
+          </span>
+        </motion.button>
+        <p className="archive-foot__more">
+          {t.archive.olderStart}{" "}
+          <a href="https://github.com/azyzex" target="_blank" rel="noreferrer">
+            GitHub
+          </a>
+          .
+        </p>
+      </motion.div>
 
       <AnimatePresence>
         {active ? (
@@ -436,6 +575,7 @@ export function AllProjects() {
             onClose={closeDialog}
           />
         ) : null}
+        {footnotesOpen ? <FootnotesDialog key="footnotes" onClose={closeFootnotes} /> : null}
       </AnimatePresence>
     </motion.section>
   );

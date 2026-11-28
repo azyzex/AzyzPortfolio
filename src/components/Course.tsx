@@ -1,10 +1,14 @@
 import { ArrowUpRight, GraduationCap } from "lucide-react";
 import { motion } from "framer-motion";
-import { course } from "../data/portfolio";
+import { useLanguage } from "../i18n/language";
+import { useContent } from "../i18n/useContent";
 import { assetPath } from "../utils/assets";
 import { fadeUp, softScale, spring, staggerContainer, viewportOnce } from "../utils/motion";
 
 export function Course() {
+  const { t } = useLanguage();
+  const { course } = useContent();
+
   return (
     <motion.section
       className="section course-section"
@@ -27,7 +31,7 @@ export function Course() {
           style={{ rotate: -2.2 }}
           whileHover={{ y: -6, rotate: 0 }}
           transition={spring}
-          aria-label={`${course.title} on ${course.platform}`}
+          aria-label={t.course.coverLabel(course.title, course.platform)}
         >
           <img
             src={assetPath(course.image)}
@@ -40,14 +44,14 @@ export function Course() {
         <motion.div className="course-copy" variants={fadeUp}>
           <p className="contact-kicker">
             <GraduationCap size={14} aria-hidden="true" />
-            Also on {course.platform}
+            {t.course.alsoOn(course.platform)}
           </p>
           <h2 id="course-title">
-            I teach it, <em>too.</em>
+            {t.course.titleStart} <em>{t.course.titleEm}</em>
           </h2>
           <h3>{course.title}</h3>
           <p>{course.summary}</p>
-          <div className="skill-tags" aria-label="What the course covers">
+          <div className="skill-tags" aria-label={t.course.covers}>
             {course.topics.map((topic) => (
               <span key={topic}>{topic}</span>
             ))}
@@ -61,7 +65,7 @@ export function Course() {
             whileTap={{ scale: 0.98 }}
             transition={spring}
           >
-            Check out the course
+            {t.course.cta}
             <ArrowUpRight size={17} aria-hidden="true" />
           </motion.a>
         </motion.div>

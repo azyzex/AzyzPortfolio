@@ -1,10 +1,14 @@
 import { motion } from "framer-motion";
-import { profile } from "../data/portfolio";
+import { useLanguage } from "../i18n/language";
+import { useContent } from "../i18n/useContent";
 import { assetPath } from "../utils/assets";
 import { fadeUp, softScale, staggerContainer, viewportOnce } from "../utils/motion";
 import { SectionHeader } from "./SectionHeader";
 
 export function About() {
+  const { t } = useLanguage();
+  const { profile } = useContent();
+
   return (
     <motion.section
       className="section about-section"
@@ -19,8 +23,8 @@ export function About() {
         <motion.div className="about-copy" variants={fadeUp}>
           <SectionHeader
             id="about-title"
-            title="I care about the shape of useful things."
-            description="A little product thinking, a little engineering grit, and a lot of attention to how people actually use software."
+            title={t.about.title}
+            description={t.about.description}
           />
           <p>{profile.bio}</p>
           <p>{profile.personalNote}</p>
@@ -31,8 +35,8 @@ export function About() {
             <img className="about-photo" src={assetPath(profile.photo)} alt={profile.name} />
           ) : null}
           <div className="about-note">
-            <span>currently</span>
-            <strong>doing master's</strong>
+            <span>{t.about.noteKicker}</span>
+            <strong>{t.about.noteText}</strong>
           </div>
         </motion.div>
       </motion.div>

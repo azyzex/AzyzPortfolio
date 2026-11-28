@@ -220,6 +220,62 @@ img {
   border-radius: 999px;
 }
 
+/* EN | FR switch. Same height and border as the Resume pill beside it; the
+   dark highlight slides between the two options (framer layoutId). */
+.lang-switch {
+  position: relative;
+  display: inline-flex;
+  min-height: 34px;
+  align-items: stretch;
+  padding: 3px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.lang-switch__option {
+  position: relative;
+  display: grid;
+  min-width: 34px;
+  place-items: center;
+  padding: 0 9px;
+  color: rgba(21, 25, 29, 0.62);
+  background: none;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: color 180ms ease;
+}
+
+.lang-switch__option:hover {
+  color: var(--ink);
+}
+
+.lang-switch__option.is-active {
+  color: white;
+  cursor: default;
+}
+
+.lang-switch__option:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.lang-switch__highlight {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  border-radius: 999px;
+}
+
+.lang-switch__code {
+  position: relative;
+}
+
 .menu-button {
   display: none;
   width: 36px;
@@ -1470,10 +1526,143 @@ img {
 }
 
 .archive-foot {
-  margin: 46px 0 0;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  margin: 56px 0 0;
   color: var(--muted);
   font-size: 0.9rem;
   text-align: center;
+}
+
+.archive-foot p {
+  max-width: 34rem;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.archive-foot__more {
+  font-size: 0.8rem;
+}
+
+/* The footnotes live behind a sticky note stuck under the grid: yellow like
+   the About note, taped like the dialogs, and the whole note is the button.
+   Its tilt is set in framer (AllProjects.tsx), which owns the transform. */
+.footnotes-card {
+  position: relative;
+  display: grid;
+  width: min(560px, 100%);
+  justify-items: start;
+  gap: 12px;
+  margin: 10px 0 6px;
+  padding: 30px 30px 26px;
+  color: var(--ink);
+  text-align: left;
+  background: #fff2bd;
+  border: 0;
+  border-radius: 10px;
+  box-shadow:
+    0 24px 60px rgba(27, 43, 50, 0.14),
+    0 2px 0 rgba(160, 120, 20, 0.08) inset;
+  font: inherit;
+  cursor: pointer;
+}
+
+.footnotes-card::before {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  width: 92px;
+  height: 26px;
+  margin-left: -46px;
+  background: rgba(255, 255, 255, 0.62);
+  border-radius: 4px;
+  box-shadow: 0 8px 18px rgba(27, 43, 50, 0.08);
+  transform: rotate(3deg);
+  content: "";
+}
+
+.footnotes-card:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 4px;
+}
+
+.footnotes-card__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #8a6a12;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.footnotes-card__mark {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  color: white;
+  background: var(--teal-dark);
+  border-radius: 50%;
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  font-style: italic;
+  letter-spacing: 0;
+  line-height: 1;
+  /* an asterisk sits high on its line; drop it to the optical centre */
+  padding-top: 0.32em;
+}
+
+.footnotes-card__title {
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 3vw, 1.7rem);
+  font-style: italic;
+  line-height: 1.2;
+}
+
+.footnotes-card__peek {
+  display: grid;
+  width: 100%;
+  gap: 6px;
+  padding: 12px 0 4px;
+  border-top: 1px dashed rgba(138, 106, 18, 0.3);
+  color: #5b4a1c;
+  font-size: 0.88rem;
+}
+
+.footnotes-card__peek b {
+  display: inline-block;
+  width: 22px;
+  color: #8a6a12;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+}
+
+.footnotes-card__more {
+  padding-left: 22px;
+  color: #8a6a12;
+  font-weight: 800;
+}
+
+.footnotes-card__cta {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 9px;
+  margin-top: 6px;
+  padding: 0 18px;
+  color: white;
+  background: var(--ink);
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 850;
+  transition: gap 180ms ease;
+}
+
+.footnotes-card:hover .footnotes-card__cta {
+  gap: 13px;
 }
 
 .archive-foot a {
@@ -1604,7 +1793,10 @@ img {
 }
 
 .project-modal__meta {
+  /* clear the close button in the corner, so a long category wraps instead of
+     running under it */
   margin: 0 0 10px;
+  padding-right: 40px;
   color: var(--teal-dark);
   font-size: 0.7rem;
   font-weight: 900;
@@ -1701,6 +1893,96 @@ img {
 
 .project-modal__link--muted:hover {
   transform: none;
+}
+
+/* ---------- archive footnotes dialog ------------------------------- */
+
+.footnotes-note {
+  width: min(760px, 100%);
+  padding: 34px 30px 30px 34px;
+  transform: rotate(-0.8deg);
+}
+
+.footnotes-note::before {
+  left: 50%;
+  margin-left: -41px;
+  transform: rotate(-3deg);
+}
+
+/* Doubled class so it outranks the project dialog's smaller mobile limits:
+   this is one long note, so it gets more of the screen. */
+.footnotes-note .footnotes-scroll {
+  max-height: min(78vh, 760px);
+}
+
+.footnotes-list {
+  display: grid;
+  gap: 0;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footnote {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 14px;
+  padding: 20px 0;
+  border-top: 1px dashed rgba(6, 153, 168, 0.24);
+}
+
+.footnote__number {
+  color: var(--teal-dark);
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1.9;
+}
+
+.footnote h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.08rem;
+  font-weight: 840;
+  letter-spacing: -0.02em;
+}
+
+.footnote__meta {
+  margin: 4px 0 0;
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 0.74rem;
+}
+
+.footnote__note {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+.footnote__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-top: 12px;
+}
+
+.footnote__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--teal-dark);
+  font-size: 0.82rem;
+  font-weight: 850;
+  white-space: nowrap;
+}
+
+.footnote__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* Home page hand-off into the archive */
@@ -2161,6 +2443,17 @@ img {
   .project-note--info {
     padding: 24px 20px;
     border-radius: 22px;
+  }
+
+  .footnotes-note {
+    padding: 28px 18px 20px 20px;
+    border-radius: 22px;
+    transform: none;
+  }
+
+  .footnote {
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 10px;
   }
 
   .project-modal__scroll {

@@ -12,7 +12,9 @@ import {
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { cv, profile, socialLinks } from "../data/portfolio";
+import { cv, socialLinks } from "../data/portfolio";
+import { useLanguage } from "../i18n/language";
+import { useContent } from "../i18n/useContent";
 import { assetPath } from "../utils/assets";
 import { fadeUp, softScale, spring, staggerContainer, viewportOnce } from "../utils/motion";
 
@@ -26,6 +28,8 @@ const viewTransition = { duration: 0.26, ease: easeOut };
 const heightTransition = { duration: 0.34, ease: easeOut };
 
 export function Contact() {
+  const { t } = useLanguage();
+  const { profile } = useContent();
   const [emailOpen, setEmailOpen] = useState(false);
   const [view, setView] = useState<ModalView>("choice");
   const [status, setStatus] = useState<FormStatus>("idle");
@@ -70,7 +74,7 @@ export function Contact() {
     };
   }, [emailOpen]);
 
-  const subject = encodeURIComponent("Portfolio inquiry");
+  const subject = encodeURIComponent(t.contact.subject);
   const gmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}&su=${subject}`;
   const outlookHref = `https://outlook.live.com/mail/0/deeplink/compose?to=${encodeURIComponent(
     profile.email,
@@ -133,10 +137,10 @@ export function Contact() {
     >
       <motion.div className="contact-shell" variants={softScale}>
         <motion.p className="contact-kicker" variants={fadeUp}>
-          Like what you see?
+          {t.contact.kicker}
         </motion.p>
         <motion.h2 id="contact-title" variants={fadeUp}>
-          Let’s build something <em>clear and useful.</em>
+          {t.contact.titleStart} <em>{t.contact.titleEm}</em>
         </motion.h2>
         <motion.p className="contact-intro" variants={fadeUp}>
           {profile.availability}
@@ -149,7 +153,7 @@ export function Contact() {
             onClick={openModal}
             whileHover={{ y: -3 }}
           >
-            Email me
+            {t.contact.emailMe}
             <Mail size={17} aria-hidden="true" />
           </motion.button>
           <motion.a
@@ -159,7 +163,7 @@ export function Contact() {
             rel="noreferrer"
             whileHover={{ y: -3 }}
           >
-            Resume
+            {t.common.resume}
             <ExternalLink size={16} aria-hidden="true" />
           </motion.a>
         </motion.div>
@@ -226,7 +230,7 @@ export function Contact() {
                 <button
                   className="email-modal__close"
                   type="button"
-                  aria-label="Close"
+                  aria-label={t.common.close}
                   onClick={closeModal}
                 >
                   <X size={17} aria-hidden="true" />
@@ -247,9 +251,9 @@ export function Contact() {
                           exit={{ opacity: 0, x: -14 }}
                           transition={viewTransition}
                         >
-                          <span className="email-modal__eyebrow">Choose how to reach me</span>
-                          <h3 id="email-modal-title">Send Aziz a message</h3>
-                          <p>Write a note right here, or open the conversation in your own inbox.</p>
+                          <span className="email-modal__eyebrow">{t.contact.chooseEyebrow}</span>
+                          <h3 id="email-modal-title">{t.contact.chooseTitle}</h3>
+                          <p>{t.contact.chooseText}</p>
                           <div className="email-modal__choices">
                             <button
                               type="button"
@@ -257,7 +261,7 @@ export function Contact() {
                               onClick={() => setView("form")}
                             >
                               <MessageSquare size={17} aria-hidden="true" />
-                              Write a message
+                              {t.contact.writeMessage}
                               <ArrowRight size={15} aria-hidden="true" />
                             </button>
                             <div className="email-modal__actions">
@@ -286,47 +290,47 @@ export function Contact() {
                             onClick={() => setView("choice")}
                           >
                             <ArrowLeft size={14} aria-hidden="true" />
-                            Back
+                            {t.contact.back}
                           </button>
-                          <span className="email-modal__eyebrow">Write your message</span>
-                          <h3 id="email-modal-title">Tell me about your idea</h3>
+                          <span className="email-modal__eyebrow">{t.contact.formEyebrow}</span>
+                          <h3 id="email-modal-title">{t.contact.formTitle}</h3>
 
                           {status === "success" ? (
                             <p className="email-form__status email-form__status--ok">
-                              Thanks — your message is on its way. I’ll get back to you soon.
+                              {t.contact.success}
                             </p>
                           ) : (
                             <form className="email-form" onSubmit={handleSubmit}>
                               <label>
-                                Name
-                                <input type="text" name="name" placeholder="Your name" required />
+                                {t.contact.name}
+                                <input type="text" name="name" placeholder={t.contact.namePlaceholder} required />
                               </label>
                               <label>
-                                Email
-                                <input type="email" name="email" placeholder="you@example.com" required />
+                                {t.contact.email}
+                                <input type="email" name="email" placeholder={t.contact.emailPlaceholder} required />
                               </label>
                               <label>
-                                Message
-                                <textarea name="message" placeholder="What can I help you build?" required />
+                                {t.contact.message}
+                                <textarea name="message" placeholder={t.contact.messagePlaceholder} required />
                               </label>
                               <button
                                 className="email-form__submit"
                                 type="submit"
                                 disabled={status === "submitting"}
                               >
-                                {status === "submitting" ? "Sending…" : "Send message"}
+                                {status === "submitting" ? t.contact.sending : t.contact.send}
                                 <Send size={15} aria-hidden="true" />
                               </button>
                               <p className="email-form__consent">
-                                By sending this, you agree I can use these details to reply. See the{" "}
+                                {t.contact.consentStart}{" "}
                                 <a href={assetPath("privacy.html")} target="_blank" rel="noreferrer">
-                                  privacy notice
+                                  {t.contact.consentLink}
                                 </a>
                                 .
                               </p>
                               {status === "error" ? (
                                 <p className="email-form__status email-form__status--err">
-                                  Something went wrong. Please try an inbox option instead.
+                                  {t.contact.error}
                                 </p>
                               ) : null}
                             </form>
