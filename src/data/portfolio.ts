@@ -553,7 +553,7 @@ export const projects: Project[] = [
     details:
       "Earshot solves a small problem that costs real time: you hand a long task to an AI assistant, switch away, and lose ten minutes because nothing told you it finished, stopped to ask a question, or ran out of quota. It covers three surfaces from one system — the Claude Code terminal, the browser, and your phone — sharing one configuration, one mute, one set of quiet hours, and one log. The browser extension holds four narrow permissions and one host permission, and CI fails the build if broad host access ever appears, so the boundary cannot erode quietly. The local bridge uses native messaging rather than a local server, so no port is opened and nothing is left listening.",
     role:
-      "Designed and built the whole system: Claude Code lifecycle hooks, a Tauri desktop app in Rust, a Chrome extension, a Python native-messaging bridge, the sound-generation pipeline, and 9 CI jobs running 319 tests across Ubuntu, Windows, and macOS on every push.",
+      "Designed and built the whole system: Claude Code lifecycle hooks, a Tauri desktop app in Rust, a Chrome extension, a Python native-messaging bridge, the sound-generation pipeline, and 9 CI jobs running 319 tests across Ubuntu, Windows, and macOS on every push. Contributor: Mohamed Amine Guitouni.",
     tech: [
       "Rust",
       "Tauri",
