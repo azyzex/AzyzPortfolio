@@ -399,14 +399,14 @@ export const projects: Project[] = [
   {
     slug: "ha-storage-platform",
     title: "HA Storage Platform",
-    date: "Nov 2026",
+    date: "Nov 2026 - Dec 2026",
     category: "Infrastructure · DevSecOps",
     summary:
       "A file platform that keeps 3 copies of every file and keeps serving them when a server dies, with every failure tested on each push.",
     details:
-      "GlusterFS keeps every file on three nodes (replica 3, built with Ansible); a FastAPI and React app runs on Kubernetes (k3s) with PostgreSQL for metadata, behind Traefik, with NetworkPolicies, non-root read-only containers and secrets generated at deploy. Prometheus, Grafana and Loki show storage health and latency, with alerts routed through Alertmanager; a small Isolation Forest detector learns normal storage behaviour and explains which signal moved. Argo CD deploys the cluster from Git, Falco watches containers at runtime, Trivy and gitleaks gate every change, and restic backs up the volume and the database to S3-compatible storage. Measured by automated tests on a cloud runner: with a storage node stopped the file is still served in 0.06-0.12 s with the same checksum; the node-down alert fires in 36-48 s; a node slowed by 40 ms is flagged by the detector in about 45 s while the fixed 500 ms alert stays silent; 40 users for 2.5 minutes with a node killed mid-run gave 11,482 requests, 0.01 % failed, and the API scaled from 2 to 6 pods; a file deleted from all three copies is restored in 6 s; hand edits to the cluster are reverted by Argo CD in 2-4 s; a shell opened in a container is caught by Falco.",
+      "GlusterFS keeps every file on three nodes (replica 3, built with Ansible); a FastAPI and React app runs on Kubernetes (k3s) with PostgreSQL for metadata, behind Traefik, with NetworkPolicies, non-root read-only containers and secrets generated at deploy. Prometheus, Grafana and Loki show storage health and latency, with alerts routed through Alertmanager; a small Isolation Forest detector learns normal storage behaviour and explains which signal moved. Argo CD deploys the cluster from Git, Falco watches containers at runtime, Trivy and gitleaks gate every change, and restic backs up the volume and the database to S3-compatible storage. Measured by automated tests on a cloud runner: with a storage node stopped the file is still served in 0.06-0.12 s with the same checksum; the node-down alert fires in 36-48 s; a node slowed by 40 ms is flagged by the detector in about 45 s while the fixed 500 ms alert stays silent; 40 users for 2.5 minutes with a node killed mid-run gave 11,482 requests, 0.01 % failed, and the API scaled from 2 to 6 pods; a file deleted from all three copies is restored in 6 s; hand edits to the cluster are reverted by Argo CD in 2-4 s; a shell opened in a container is caught by Falco. The HTTPS entry point uses hybrid post-quantum key exchange (X25519MLKEM768, TLS 1.3) and falls back to classical curves for older clients; a CI test checks it on every push and a probe alerts if a config change removes it (alert in 44-61 s). Measured: the post-quantum ClientHello is 1,533 bytes instead of 299, costs about 0.13 ms of CPU per handshake and nothing visible over a 50 ms network, while a client that guesses the wrong key share pays a full extra round trip (103 ms instead of 53 ms).",
     role:
-      "Designed and built it alone with free tools only, tested on GitHub Actions and GitHub Codespaces: the storage layer and its Ansible playbook, the app, the Kubernetes manifests, the observability stack with a custom GlusterFS exporter, the anomaly detector, backups and a restore drill, GitOps and runtime security, and the chaos and load tests. The tests found real bugs I fixed, such as a restarted node whose storage process silently never came back (a stale PID file), which left the volume on 2 copies while it looked healthy. It is a lab on one machine, not a multi-server production system.",
+      "Designed and built it alone with free tools only, tested on GitHub Actions and GitHub Codespaces: the storage layer and its Ansible playbook, the app, the Kubernetes manifests, the observability stack with a custom GlusterFS exporter, the anomaly detector, backups and a restore drill, GitOps and runtime security, and the chaos and load tests. The tests found real bugs I fixed, such as a restarted node whose storage process silently never came back (a stale PID file), which left the volume on 2 copies while it looked healthy. Adding post-quantum TLS meant upgrading Kubernetes, and the tests then caught Falco being killed for memory and a library release that broke every API request the day it came out. It is a lab on one machine, not a multi-server production system.",
     tech: [
       "GlusterFS",
       "Ansible",
@@ -422,6 +422,7 @@ export const projects: Project[] = [
       "Argo CD",
       "Falco",
       "Trivy",
+      "Post-quantum TLS (ML-KEM)",
       "GitHub Actions",
     ],
     links: [
