@@ -1525,6 +1525,140 @@ img {
   color: var(--teal-dark);
 }
 
+/* Cue on the left, the people it was built with on the right. The row takes
+   over the cue's job of sitting at the bottom of the card. */
+.archive-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+.archive-card__foot .archive-card__cue {
+  flex: none;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+/* ---- Contributors -------------------------------------------------------- */
+
+.contributor-avatar {
+  display: inline-grid;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  object-fit: cover;
+  color: white;
+  background: var(--teal);
+  border: 2px solid var(--paper);
+  border-radius: 50%;
+  font-size: 0.6rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.contributor-avatar--initials {
+  background: linear-gradient(140deg, var(--teal), var(--teal-dark));
+}
+
+.contributor-stack {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.contributor-stack__faces {
+  display: inline-flex;
+  flex: none;
+}
+
+.contributor-stack__faces .contributor-avatar + .contributor-avatar {
+  margin-left: -9px;
+}
+
+.contributor-stack__label {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 750;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.contributor-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contributor-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 4px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: border-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.contributor-chip .contributor-avatar {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  font-size: 0.66rem;
+}
+
+.contributor-chip svg {
+  color: var(--faint);
+  transition: color 160ms ease;
+}
+
+a.contributor-chip:hover,
+a.contributor-chip:focus-visible {
+  color: var(--teal-dark);
+  border-color: rgba(6, 153, 168, 0.35);
+  transform: translateY(-1px);
+}
+
+a.contributor-chip:hover svg,
+a.contributor-chip:focus-visible svg {
+  color: var(--teal-dark);
+}
+
+.contributor-list--compact {
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.contributor-list--compact .contributor-chip {
+  gap: 6px;
+  padding: 3px 10px 3px 3px;
+  font-size: 0.76rem;
+}
+
+.contributor-list--compact .contributor-chip .contributor-avatar {
+  width: 24px;
+  height: 24px;
+  font-size: 0.58rem;
+}
+
+.work-copy .contributor-list--compact {
+  margin-top: 14px;
+}
+
 .archive-foot {
   display: grid;
   justify-items: center;

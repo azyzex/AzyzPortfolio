@@ -8,6 +8,7 @@ import { assetPath } from "../utils/assets";
 import { projectHref, routes } from "../utils/router";
 import { fadeUp, softScale, spring, staggerContainer, viewportOnce } from "../utils/motion";
 import { CardVideo } from "./CardVideo";
+import { ContributorList } from "./Contributors";
 import { SectionHeader } from "./SectionHeader";
 
 function ProjectLink({ link }: { link: LinkItem }) {
@@ -84,6 +85,7 @@ function WorkPiece({ project, index }: { project: Project; index: number }) {
             <span key={tech}>{tech}</span>
           ))}
         </div>
+        <ContributorList people={project.contributors} compact />
         <div className="work-actions">
           {project.links.map((link) => (
             <ProjectLink key={`${project.slug}-${link.label}`} link={link} />

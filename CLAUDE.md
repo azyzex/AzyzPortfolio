@@ -89,6 +89,11 @@ content, edit this file, not the components. Key exports:
   projects, a hackathon prototype) that Aziz wants shown but not as project
   cards. Rendered only in the archive's footnotes dialog. Links go to the
   LinkedIn post where its URL was found, else to his LinkedIn activity page.
+- `people` + `contributors?: Person[]` (on projects and footnotes) — who Aziz
+  built something with, from his LinkedIn project contributors. Rendered by
+  `Contributors.tsx`: an avatar stack + first names on archive cards, linked
+  chips in the project dialog, the home work piece and footnotes. No `image`
+  → initials. Recommenders' avatars are reused.
 - `certificates` (29), `recommendations` (6), `socialLinks`. A certificate's
   `file` is what the card links to; when that's a PDF, `image` supplies the card
   preview (e.g. the 20 Anthropic Academy certificates are ONE entry: a 5×4

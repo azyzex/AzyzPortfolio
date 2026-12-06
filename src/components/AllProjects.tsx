@@ -17,6 +17,7 @@ import { assetPath } from "../utils/assets";
 import { fadeUp, softScale, spring, staggerContainer } from "../utils/motion";
 import { readProjectSlug, routes } from "../utils/router";
 import { CardVideo, VideoSources } from "./CardVideo";
+import { ContributorList, ContributorStack } from "./Contributors";
 
 function ProjectMedia({ project, large }: { project: Project; large?: boolean }) {
   const Icon = project.icon;
@@ -82,9 +83,12 @@ function ArchiveCard({ project, onOpen }: { project: Project; onOpen: () => void
           {project.tech.length > 3 ? <span>+{project.tech.length - 3}</span> : null}
         </span>
 
-        <span className="archive-card__cue">
-          {t.archive.readStory}
-          <ArrowUpRight size={14} aria-hidden="true" />
+        <span className="archive-card__foot">
+          <span className="archive-card__cue">
+            {t.archive.readStory}
+            <ArrowUpRight size={14} aria-hidden="true" />
+          </span>
+          <ContributorStack people={project.contributors} />
         </span>
       </span>
     </motion.button>
@@ -318,6 +322,13 @@ function ProjectDialog({ project, onClose }: { project: Project; onClose: () => 
               <p>{project.role}</p>
             </div>
 
+            {project.contributors?.length ? (
+              <div className="project-modal__block">
+                <h3>{t.archive.madeWith}</h3>
+                <ContributorList people={project.contributors} />
+              </div>
+            ) : null}
+
             <div className="project-modal__block">
               <h3>{t.archive.builtWith}</h3>
               <div className="skill-tags">
@@ -412,6 +423,7 @@ function FootnotesDialog({ onClose }: { onClose: () => void }) {
                     {footnote.context} · {footnote.date}
                   </p>
                   <p className="footnote__note">{footnote.note}</p>
+                  <ContributorList people={footnote.contributors} compact />
                   <div className="footnote__foot">
                     <div className="skill-tags skill-tags--compact">
                       {footnote.tech.map((tech) => (

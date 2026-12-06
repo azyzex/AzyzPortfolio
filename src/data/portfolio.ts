@@ -55,6 +55,8 @@ export type Project = {
   // plays this muted on hover; the detail dialog plays it with controls.
   // Encoding recipe is in CLAUDE.md.
   video?: string;
+  /** People Aziz built it with (from his LinkedIn project contributors). */
+  contributors?: Person[];
   icon: LucideIcon;
   assetHint: string;
 };
@@ -92,7 +94,49 @@ export type Footnote = {
   note: string;
   tech: string[];
   link?: LinkItem;
+  contributors?: Person[];
 };
+
+/**
+ * Someone Aziz built a project with. `image` is a small square avatar under
+ * public/assets (the recommenders' avatars are reused); without one, their
+ * initials are shown instead.
+ */
+export type Person = {
+  name: string;
+  /** What friends call them; the archive card shows this (default: first word of name). */
+  short?: string;
+  linkedin?: string;
+  image?: string;
+};
+
+export const people = {
+  bedis: {
+    name: "Bedis Bensaid",
+    linkedin: "https://www.linkedin.com/in/bedis-bensaid-8847a5261/",
+    image: "assets/recommendations/bedis-bensaid/avatar.webp",
+  },
+  anis: {
+    name: "Anis Dakhlaoui",
+    linkedin: "https://www.linkedin.com/in/anis-dakhlaoui/",
+    image: "assets/recommendations/anis-dakhloui/avatar.webp",
+  },
+  amine: {
+    name: "Mohamed Amine Guitouni",
+    short: "Amine",
+    linkedin: "https://www.linkedin.com/in/mohamed-amine-guitouni-44a400328/",
+    image: "assets/recommendations/mohamed-amine-guitouni/avatar.webp",
+  },
+  moussa: {
+    name: "Moussa Chouaieb",
+    linkedin: "https://www.linkedin.com/in/moussa-chouaieb-42a598317/",
+  },
+  salsabil: {
+    name: "Salsabil Haj Rejeb",
+    linkedin: "https://www.linkedin.com/in/salsabil-haj-rejeb-9b2a92322/",
+  },
+  ahmed: { name: "Ahmed S." },
+} satisfies Record<string, Person>;
 
 export type Recommendation = {
   name: string;
@@ -546,6 +590,7 @@ export const projects: Project[] = [
   },
   {
     slug: "earshot",
+    contributors: [people.amine],
     title: "Earshot",
     date: "Jul 2026 - Aug 2026",
     category: "Developer tooling · cross-platform",
@@ -576,6 +621,7 @@ export const projects: Project[] = [
   },
   {
     slug: "the-roof",
+    contributors: [people.bedis],
     title: "The Roof",
     date: "Jun 2026 - Aug 2026",
     category: "Real-time multiplayer game",
@@ -698,6 +744,7 @@ export const projects: Project[] = [
   },
   {
     slug: "qnow",
+    contributors: [people.moussa],
     title: "Qnow Queue Management System",
     date: "Feb 2025 - Jun 2025",
     category: "Full-stack / mobile / real-time",
@@ -927,6 +974,7 @@ export const footnotes: Footnote[] = [
   },
   {
     id: "robot-wear",
+    contributors: [people.salsabil],
     title: "Catching robot wear before it breaks",
     context: "Advanced AI Concepts course · with Salsabil Haj Rejeb",
     date: "Nov 2026",
@@ -936,6 +984,7 @@ export const footnotes: Footnote[] = [
   },
   {
     id: "sanad",
+    contributors: [people.anis, people.bedis, people.ahmed],
     title: "SANAD",
     context: "Hack4Justice · 24-hour hackathon · 2nd place",
     date: "2026",
@@ -972,6 +1021,7 @@ export const footnotes: Footnote[] = [
   },
   {
     id: "ldap-file-server",
+    contributors: [people.salsabil],
     title: "Centralised file server with LDAP",
     context: "Master's mini-project · with Salsabil Haj Rejeb",
     date: "2025 - 2026",
