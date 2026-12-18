@@ -1,4 +1,5 @@
 import {
+  HardDrive,
   BellRing,
   BookOpen,
   Bot,
@@ -477,6 +478,24 @@ export const projects: Project[] = [
     video: "assets/projects/ha-storage-platform/ha-storage-platform-preview",
     icon: DatabaseZap,
     assetHint: "public/assets/projects/ha-storage-platform/",
+  },
+  {
+    slug: "glusterfs-recovery",
+    title: "GlusterFS Recovery Lab",
+    date: "Nov 2026 - Dec 2026",
+    category: "Infrastructure · Storage",
+    summary:
+      "A storage cluster I broke on purpose: disks pulled, a server powered off, its disk deleted. 293,650 checked reads later, not one returned wrong data.",
+    details:
+      "Four Debian servers and one client, all virtual machines, run a GlusterFS volume that keeps every file three times and was grown online from 1 x 3 to 2 x 3 bricks. Ansible installs everything; each brick sits on an LVM thin pool with XFS, on a virtual disk that can be unplugged while the server runs. During the expansion and the disk and power failures, a Python client kept reading and writing, checking every read with SHA-256, and the copies were then compared directly on the bricks, outside GlusterFS. Measured: a disk pulled from a running server cost an 11.5 s pause and no failed operation, and its brick moved to a spare server; a server powered off with its disk destroyed froze the client for 69.3 s, then the copy was rebuilt in 232 s with 2,465 of 2,465 files correct; lowering one timeout from 42 s to 10 s brought the same freeze down to 15.7 s; after an rm -rf and 25 corrupted files, a snapshot was restored in 10 s and all 2,000 files came back.",
+    role:
+      "Did it alone as a course project (Enterprise Server Administration): the lab, the Ansible roles, the load generator, the failure tests and a live dashboard. The tests also showed what the documentation does not: my own monitoring was slowing the repair down, admin commands failed silently when the cluster was busy, and after a snapshot restore the GlusterFS service could not start after a reboot. Each one is fixed and written up. It is a lab on one laptop, not a production system.",
+    tech: ["GlusterFS", "Ansible", "Debian", "LVM", "XFS", "systemd", "VirtualBox", "Python", "PowerShell"],
+    links: [{ label: "LinkedIn", status: "coming-soon" }],
+    image: "assets/projects/glusterfs-recovery/glusterfs-recovery-hero.webp",
+    video: "assets/projects/glusterfs-recovery/glusterfs-recovery-preview",
+    icon: HardDrive,
+    assetHint: "public/assets/projects/glusterfs-recovery/",
   },
   {
     slug: "fibertwin-ops",
