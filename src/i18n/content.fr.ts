@@ -238,6 +238,11 @@ export const projectsFr: Record<string, ProjectText> = {
 };
 
 export const footnotesFr: Record<string, FootnoteText> = {
+  "wdm-qos": {
+    title: "Des règles de priorité pour un réseau optique plein",
+    context: "Cours Réseaux optiques et QoS · avec Salsabil Haj Rejeb",
+    note: "Une simulation Python de NSFNET (14 villes, 16 longueurs d'onde par fibre) qui compare trois façons de décider qui est refusé quand le réseau est plein. À 120 Erlangs et sans règle, chaque classe perdait environ 19,5 % de ses demandes. La préemption ramenait la haute priorité à 0 % pendant que la basse priorité perdait 40,1 % ; des convertisseurs de longueur d'onde dans trois nœuds la ramenaient à 8,6 % sans couper personne. Le simulateur a d'abord été validé avec la formule d'Erlang B.",
+  },
   "swarm-failover": {
     title: "Couper le courant d'un cluster Swarm",
     context: "Lab personnel",

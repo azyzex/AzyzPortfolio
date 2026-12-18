@@ -491,7 +491,7 @@ export const projects: Project[] = [
     role:
       "Did it alone as a course project (Enterprise Server Administration): the lab, the Ansible roles, the load generator, the failure tests and a live dashboard. The tests also showed what the documentation does not: my own monitoring was slowing the repair down, admin commands failed silently when the cluster was busy, and after a snapshot restore the GlusterFS service could not start after a reboot. Each one is fixed and written up. It is a lab on one laptop, not a production system.",
     tech: ["GlusterFS", "Ansible", "Debian", "LVM", "XFS", "systemd", "VirtualBox", "Python", "PowerShell"],
-    links: [{ label: "LinkedIn", status: "coming-soon" }],
+    links: [{ label: "LinkedIn", href: "https://www.linkedin.com/posts/mohamed-aziz-guenni_for-my-enterprise-server-administration-course-activity-7539734683593510912-Vwf6", status: "available" }],
     image: "assets/projects/glusterfs-recovery/glusterfs-recovery-hero.webp",
     video: "assets/projects/glusterfs-recovery/glusterfs-recovery-preview",
     icon: HardDrive,
@@ -983,6 +983,16 @@ export const projects: Project[] = [
 // older ones point at the activity page.
 export const footnotes: Footnote[] = [
   {
+    id: "wdm-qos",
+    contributors: [people.salsabil],
+    title: "Priority rules for a full optical network",
+    context: "Optical Networks and QoS course · with Salsabil Haj Rejeb",
+    date: "Dec 2026",
+    note: "A Python simulation of NSFNET (14 cities, 16 wavelengths per fiber) that compares three ways of deciding who is refused when the network is full. At 120 Erlangs with no rules, every class lost about 19.5% of its requests. Pre-emption brought high priority to 0% while low priority lost 40.1%; wavelength converters in three nodes brought it to 8.6% without cutting anyone. The simulator was first checked against the Erlang B formula.",
+    tech: ["Python", "NetworkX", "WDM / RWA", "QoS", "Erlang B"],
+    link: { label: "LinkedIn post", href: "https://www.linkedin.com/posts/mohamed-aziz-guenni_for-our-optical-networks-and-qos-course-activity-7539757804232835074-poh2", status: "available" },
+  },
+  {
     id: "swarm-failover",
     title: "Pulling the plug on a Swarm cluster",
     context: "Personal lab",
@@ -1018,7 +1028,7 @@ export const footnotes: Footnote[] = [
     date: "2025 - 2026",
     note: "A Swarm cluster with an overlay network running a multi-service app scaled to 5 replicas, with configuration moved into Docker Secrets.",
     tech: ["Docker Swarm", "Overlay networks", "Docker Secrets"],
-    link: { label: "Report on LinkedIn", href: "https://www.linkedin.com/in/mohamed-aziz-guenni/recent-activity/documents/", status: "available" },
+    link: { label: "LinkedIn post", href: "https://www.linkedin.com/posts/mohamed-aziz-guenni_docker-swarm-activity-7495116020114735104-hTiq", status: "available" },
   },
   {
     id: "pentesting",
@@ -1036,7 +1046,7 @@ export const footnotes: Footnote[] = [
     date: "2025 - 2026",
     note: "A small virtual network where voice and video were marked with DSCP and prioritised over bulk data, then measured under deliberate congestion.",
     tech: ["DiffServ", "DSCP", "iperf3", "tc", "tcpdump"],
-    link: { label: "Report on LinkedIn", href: "https://www.linkedin.com/in/mohamed-aziz-guenni/recent-activity/documents/", status: "available" },
+    link: { label: "LinkedIn post", href: "https://www.linkedin.com/posts/mohamed-aziz-guenni_implementation-and-evaluation-of-diffserv-activity-7495114856459833344-BUrL", status: "available" },
   },
   {
     id: "ldap-file-server",
@@ -1046,7 +1056,7 @@ export const footnotes: Footnote[] = [
     date: "2025 - 2026",
     note: "LDAP, Samba and DNS working together for central user management and shared files, plus HTTPS web access, automated backups and monitoring.",
     tech: ["LDAP", "Samba", "DNS", "HTTPS"],
-    link: { label: "Report on LinkedIn", href: "https://www.linkedin.com/in/mohamed-aziz-guenni/recent-activity/documents/", status: "available" },
+    link: { label: "LinkedIn post", href: "https://www.linkedin.com/posts/mohamed-aziz-guenni_implementation-of-a-centralized-and-secure-activity-7495114278002368513-oai5", status: "available" },
   },
   {
     id: "iis-https",
@@ -1055,7 +1065,7 @@ export const footnotes: Footnote[] = [
     date: "2025 - 2026",
     note: "A demo site deployed on Windows Server with IIS, then moved to HTTPS with a self-signed certificate. Simple, but it made the case for real certificate authorities very clearly.",
     tech: ["Windows Server", "IIS", "TLS"],
-    link: { label: "Report on LinkedIn", href: "https://www.linkedin.com/in/mohamed-aziz-guenni/recent-activity/documents/", status: "available" },
+    link: { label: "LinkedIn post", href: "https://www.linkedin.com/posts/mohamed-aziz-guenni_secure-deployment-of-an-iis-web-server-activity-7495113305993322497-Mi5k", status: "available" },
   },
 ];
 
