@@ -5,10 +5,11 @@ import {
   ChevronLeft,
   ChevronRight,
   Image as ImageIcon,
+  Network,
   Play,
   X,
 } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "framer-motion";
 import { type RefObject, useCallback, useEffect, useRef, useState } from "react";
 import { type Project } from "../data/portfolio";
 import { useLanguage } from "../i18n/language";
@@ -96,8 +97,8 @@ function ArchiveCard({ project, onOpen }: { project: Project; onOpen: () => void
 }
 
 /**
- * The dialog's media for a project with a video: two pages, image then video,
- * on a sliding track. Both stay mounted so the video keeps its position when
+ * The dialog's media for a project with a video and/or an architecture
+ * diagram: image, then video, then diagram, on a sliding track. Both stay mounted so the video keeps its position when
  * you page away and back. The video plays WITH sound when you page to it and
  * pauses when you leave — only the archive card's hover preview is muted.
  * play() is called synchronously inside the click/keypress handler: that is
@@ -106,16 +107,20 @@ function ArchiveCard({ project, onOpen }: { project: Project; onOpen: () => void
  * ←/→ also page, except while the video itself has focus, where the native
  * controls use them to seek.
  */
-function MediaGallery({ project, video }: { project: Project; video: string }) {
+function MediaGallery({ project }: { project: Project }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [page, setPage] = useState(0);
   const pageRef = useRef(0);
   const { t } = useLanguage();
+  const { video, diagram } = project;
   const pages = [
     { key: "image", label: t.archive.image, icon: ImageIcon },
-    { key: "video", label: t.archive.video, icon: Play },
+    ...(video ? [{ key: "video", label: t.archive.video, icon: Play }] : []),
+    ...(diagram ? [{ key: "diagram", label: t.archive.diagram, icon: Network }] : []),
   ];
   const last = pages.length - 1;
+  const videoPage = video ? 1 : -1;
+  const diagramPage = diagram ? pages.length - 1 : -1;
 
   // Must be called from a user-gesture handler (click / keydown).
   const goTo = (next: number) => {
@@ -126,7 +131,7 @@ function MediaGallery({ project, video }: { project: Project; video: string }) {
     if (!el) {
       return;
     }
-    if (target === 1) {
+    if (target === videoPage) {
       el.muted = false;
       el.play().catch(() => undefined);
     } else {
@@ -164,7 +169,8 @@ function MediaGallery({ project, video }: { project: Project; video: string }) {
           <div className="media-gallery__slide" aria-hidden={page !== 0}>
             <ProjectMedia project={project} large />
           </div>
-          <div className="media-gallery__slide media-gallery__slide--video" aria-hidden={page !== 1}>
+          {video ? (
+          <div className="media-gallery__slide media-gallery__slide--video" aria-hidden={page !== videoPage}>
             <video
               ref={videoRef}
               poster={project.image ? assetPath(project.image) : undefined}
@@ -172,12 +178,23 @@ function MediaGallery({ project, video }: { project: Project; video: string }) {
               loop
               playsInline
               preload="metadata"
-              tabIndex={page === 1 ? 0 : -1}
+              tabIndex={page === videoPage ? 0 : -1}
               aria-label={t.archive.videoLabel(project.title)}
             >
               <VideoSources base={video} />
             </video>
           </div>
+          ) : null}
+          {diagram ? (
+            <div className="media-gallery__slide media-gallery__slide--diagram" aria-hidden={page !== diagramPage}>
+              <img
+                src={assetPath(diagram)}
+                alt={t.archive.diagramAlt(project.title)}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          ) : null}
         </div>
       </div>
 
@@ -286,8 +303,8 @@ function ProjectDialog({ project, onClose }: { project: Project; onClose: () => 
         onClick={(event) => event.stopPropagation()}
       >
         <div className="project-note project-note--media">
-          {project.video ? (
-            <MediaGallery project={project} video={project.video} />
+          {project.video || project.diagram ? (
+            <MediaGallery project={project} />
           ) : (
             <div
               className={`project-modal__media${
@@ -321,6 +338,20 @@ function ProjectDialog({ project, onClose }: { project: Project; onClose: () => 
               <h3>{t.archive.whatIDid}</h3>
               <p>{project.role}</p>
             </div>
+
+            {project.lessons?.length ? (
+              <div className="project-modal__block">
+                <h3>{t.archive.whatBroke}</h3>
+                <ul className="project-lessons">
+                  {project.lessons.map((lesson) => (
+                    <li key={lesson.title}>
+                      <strong>{lesson.title}</strong>
+                      <p>{lesson.text}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
 
             {project.contributors?.length ? (
               <div className="project-modal__block">
@@ -361,6 +392,7 @@ function ProjectDialog({ project, onClose }: { project: Project; onClose: () => 
                 ),
               )}
             </div>
+            {project.codeNote ? <p className="project-modal__code-note">{project.codeNote}</p> : null}
           </div>
         </div>
       </motion.div>
@@ -413,11 +445,20 @@ function FootnotesDialog({ onClose }: { onClose: () => void }) {
 
           <ol className="footnotes-list">
             {footnotes.map((footnote, index) => (
-              <li key={footnote.id} className="footnote">
+              <li key={footnote.id} className={`footnote${footnote.image ? " footnote--with-image" : ""}`}>
                 <span className="footnote__number" aria-hidden="true">
                   {index + 1}
                 </span>
                 <div>
+                  {footnote.image ? (
+                    <img
+                      className="footnote__thumb"
+                      src={assetPath(footnote.image)}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ) : null}
                   <h3>{footnote.title}</h3>
                   <p className="footnote__meta">
                     {footnote.context} · {footnote.date}

@@ -10,7 +10,7 @@ import {
   Send,
   X,
 } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "framer-motion";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { cv, socialLinks } from "../data/portfolio";
 import { useLanguage } from "../i18n/language";

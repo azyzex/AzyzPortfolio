@@ -1,5 +1,5 @@
 import { Menu, X } from "lucide-react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { useState } from "react";
 import { cv } from "../data/portfolio";
 import { useLanguage } from "../i18n/language";

@@ -1,7 +1,8 @@
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import type { CSSProperties } from "react";
 import { techItems } from "../data/portfolio";
 import { useLanguage } from "../i18n/language";
+import { assetPath } from "../utils/assets";
 import { fadeUp, staggerContainer, viewportOnce } from "../utils/motion";
 import { SectionHeader } from "./SectionHeader";
 
@@ -59,7 +60,7 @@ export function SkillsTimeline() {
                           style={{ "--accent": item.accent } as CSSProperties & Record<"--accent", string>}
                         >
                           <span className="tech-logo" aria-hidden="true">
-                            {item.icon ? <img className="tech-logo-image" src={item.icon} alt="" /> : item.logo}
+                            {item.icon ? <img className="tech-logo-image" src={assetPath(item.icon)} alt="" loading="lazy" decoding="async" /> : item.logo}
                           </span>
                           <span className="tech-name">{item.name}</span>
                         </motion.div>

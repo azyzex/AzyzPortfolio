@@ -2190,6 +2190,68 @@ a.contributor-chip:focus-visible svg {
   object-fit: contain;
 }
 
+/* Architecture diagrams: show the whole drawing, never crop it. */
+.media-gallery__slide--diagram {
+  background: #fbfaf7;
+}
+
+.media-gallery__slide--diagram img {
+  object-fit: contain;
+}
+
+/* "What broke, and how I fixed it" */
+.project-lessons {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-lessons li {
+  padding-left: 14px;
+  border-left: 2px solid var(--teal-soft);
+}
+
+.project-lessons strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.project-modal__code-note {
+  margin: 14px 0 0;
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 0.76rem;
+}
+
+/* Footnotes with a thumbnail: the picture floats beside the text. */
+.footnote__thumb {
+  float: right;
+  width: 150px;
+  aspect-ratio: 16 / 10;
+  margin: 2px 0 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.footnote--with-image .footnote__foot {
+  clear: both;
+}
+
+@media (max-width: 640px) {
+  .footnote__thumb {
+    float: none;
+    display: block;
+    width: 100%;
+    margin: 0 0 12px;
+  }
+}
+
 .media-gallery__pager {
   display: flex;
   align-items: center;
@@ -2619,4 +2681,9 @@ a.contributor-chip:focus-visible svg {
     transition-property: opacity, filter !important;
     transition-duration: 420ms, 520ms !important;
   }
+}
+
+/* Placeholder while the project archive chunk loads. */
+.route-loading {
+  min-height: 100vh;
 }

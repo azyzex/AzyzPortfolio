@@ -4,9 +4,14 @@ import { ui } from "./ui";
 
 const STORAGE_KEY = "portfolio-lang";
 
-// A returning visitor gets the language they picked; a first visit follows the
+// A `?lang=fr` link (the hreflang alternate in index.html) wins; then a
+// returning visitor gets the language they picked; a first visit follows the
 // browser (French for any fr-* locale), and everything else starts in English.
 function initialLang(): Lang {
+  const fromUrl = new URLSearchParams(window.location.search).get("lang");
+  if (isLang(fromUrl)) {
+    return fromUrl;
+  }
   try {
     const stored = window.localStorage.getItem(STORAGE_KEY);
     if (isLang(stored)) {

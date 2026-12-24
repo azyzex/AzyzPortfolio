@@ -4,7 +4,6 @@ import {
   BookOpen,
   Bot,
   BriefcaseBusiness,
-  CalendarDays,
   ChartColumn,
   Code2,
   Database,
@@ -22,7 +21,6 @@ import {
   MonitorSmartphone,
   Network,
   Phone,
-  Presentation,
   Printer,
   RadioTower,
   ShieldCheck,
@@ -58,8 +56,19 @@ export type Project = {
   video?: string;
   /** People Aziz built it with (from his LinkedIn project contributors). */
   contributors?: Person[];
+  /** Architecture diagram (SVG under public/assets), shown as a page of the dialog's media gallery. */
+  diagram?: string;
+  /** Short write-ups of real problems hit while building it, and the fix. */
+  lessons?: Lesson[];
+  /** Shown under the links when there is no public code or live version, saying why. */
+  codeNote?: string;
   icon: LucideIcon;
   assetHint: string;
+};
+
+export type Lesson = {
+  title: string;
+  text: string;
 };
 
 export type TimelineItem = {
@@ -96,6 +105,8 @@ export type Footnote = {
   tech: string[];
   link?: LinkItem;
   contributors?: Person[];
+  /** Optional thumbnail (an image under public/assets) shown next to the note. */
+  image?: string;
 };
 
 /**
@@ -152,16 +163,16 @@ export type Recommendation = {
 export const profile = {
   name: "Mohamed Aziz Guenni",
   shortName: "Aziz",
-  title: "Full-Stack Web & Mobile Developer",
+  title: "Network & Infrastructure Security",
   location: "Grombalia, Nabeul, Tunisia",
-  email: "azizguenni0@gmail.com",
+  email: "mohamedazizguenni@gmail.com",
   phone: "+216 93 901 309",
   intro:
-    "I build practical web, mobile, and AI-powered applications with clean interfaces, secure backends, and real-time systems.",
+    "I design, automate and secure infrastructure, then break it on purpose to prove it holds. I also build web and mobile apps.",
   bio:
-    "I am a Computer Engineering graduate and current master's student focused on full-stack web development, mobile applications, and AI-powered software. My work spans queue management platforms, mobile survey apps, AI chat tools, secure file-transfer systems, accessibility software, and connected IoT projects.",
+    "I am a Professional Master's student in Network Expertise (network and information systems security) at ISIMa, with a Bachelor's in Computer Engineering earned with high honours. I design, automate and secure infrastructure, then test it under real failure and load to prove it holds: replicated storage on Kubernetes, a network operations twin, runtime threat detection, a storage cluster I broke on purpose.",
   personalNote:
-    "I like turning ideas into working products, and I am comfortable moving between frontend, backend, mobile, AI workflows, and hardware-connected systems when the project needs it.",
+    "I don't call something done until I have measured it: a server killed mid-test, a disk pulled out, a load test running while it happens. I also build web and mobile apps: React and Next.js sites, React Native and Flutter apps, APIs and dashboards, from a live e-commerce site to a real-time multiplayer game. That's how I started, and I still do it.",
   availability:
     "Open to jobs, internships, freelance projects, remote work, collaborations, academic opportunities, and professional networking.",
   photo: "assets/profile/aziz.webp",
@@ -178,6 +189,10 @@ export const navItems = [
 ];
 
 export const focusAreas = [
+  "Infrastructure & high availability",
+  "Network automation",
+  "Security",
+  "Monitoring",
   "Web apps",
   "Mobile apps",
   "AI tools",
@@ -186,6 +201,30 @@ export const focusAreas = [
 ];
 
 export const services = [
+  {
+    title: "Infrastructure & High Availability",
+    description:
+      "Replicated storage, Kubernetes and Docker Swarm clusters, load balancing and failover, tested by killing nodes under load.",
+    icon: HardDrive,
+  },
+  {
+    title: "Network Automation",
+    description:
+      "Network configuration from a single source of truth, routing with FRR (OSPF, BGP), changes tested in CI before they reach the network.",
+    icon: Network,
+  },
+  {
+    title: "Security",
+    description:
+      "Image and secret scanning in CI, Kubernetes NetworkPolicies, runtime detection with Falco, hardened containers, post-quantum TLS.",
+    icon: ShieldCheck,
+  },
+  {
+    title: "Monitoring & Alerting",
+    description:
+      "Prometheus, Grafana and Loki with alerts that are tested to fire, plus anomaly detection on infrastructure metrics.",
+    icon: ChartColumn,
+  },
   {
     title: "Full-Stack Web Development",
     description:
@@ -225,6 +264,34 @@ export const services = [
 ];
 
 export const skillGroups = [
+  {
+    title: "Systems",
+    skills: ["Ubuntu Server", "Debian", "Windows Server", "IIS", "LDAP", "Samba", "VMware", "VirtualBox", "LVM", "systemd"],
+  },
+  {
+    title: "Containers & orchestration",
+    skills: ["Docker", "Docker Swarm", "Kubernetes (k3s)", "GlusterFS", "Traefik", "Nginx", "Keepalived"],
+  },
+  {
+    title: "Networking",
+    skills: ["TCP/IP", "IPv4/IPv6", "VLAN", "DNS", "DHCP", "VPN", "OSPF, BGP, BFD (FRR)", "DiffServ / DSCP QoS", "WDM", "containerlab"],
+  },
+  {
+    title: "Security",
+    skills: ["Trivy", "gitleaks", "Bandit", "Falco", "Suricata", "Kubernetes NetworkPolicies", "SSL/TLS", "SSH / SFTP", "iptables", "Linux hardening", "Nmap", "Gobuster"],
+  },
+  {
+    title: "Automation & CI/CD",
+    skills: ["Ansible", "Bash", "PowerShell", "Python", "Git", "GitHub Actions", "GitLab CI", "Argo CD (GitOps)", "Nornir", "Jinja2", "n8n"],
+  },
+  {
+    title: "Monitoring & testing",
+    skills: ["Prometheus", "Grafana", "Loki", "Alertmanager", "k6", "pytest", "Isolation Forest (scikit-learn)"],
+  },
+  {
+    title: "Development",
+    skills: ["TypeScript", "React", "Node.js", "FastAPI", "Flask", "PostgreSQL", "MySQL", "MongoDB", "SQLite", "Cloudflare Workers", "Flutter", "React Native"],
+  },
   {
     title: "Frontend",
     skills: [
@@ -343,10 +410,26 @@ export type TechItem = {
   name: string;
 };
 
-const devicon = (name: string, variant = "original") =>
-  `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${name}/${name}-${variant}.svg`;
+// Icons are copied from devicon v2.18.0 into public/assets/tech/ by
+// `npm run fetch:icons`, so the site doesn't depend on a CDN at runtime.
+const devicon = (name: string, variant = "original") => `assets/tech/${name}-${variant}.svg`;
 
 export const techItems: TechItem[] = [
+  { name: "Linux", logo: "Lx", icon: devicon("linux"), accent: "#15191d" },
+  { name: "Kubernetes", logo: "K8s", icon: devicon("kubernetes", "plain"), accent: "#326ce5" },
+  { name: "Ansible", logo: "An", icon: devicon("ansible"), accent: "#ee0000" },
+  { name: "Prometheus", logo: "Pr", icon: devicon("prometheus"), accent: "#e6522c" },
+  { name: "Argo CD", logo: "Argo", icon: devicon("argocd"), accent: "#ef7b4d" },
+  { name: "Ubuntu", logo: "Ub", icon: devicon("ubuntu", "plain"), accent: "#e95420" },
+  { name: "Debian", logo: "Deb", icon: devicon("debian"), accent: "#a80030" },
+  { name: "Nginx", logo: "Nx", icon: devicon("nginx"), accent: "#009639" },
+  { name: "GlusterFS", logo: "GFS", accent: "#4b9cd3" },
+  { name: "Falco", logo: "Fa", accent: "#00aec7" },
+  { name: "Trivy", logo: "Tv", accent: "#1904da" },
+  { name: "FRRouting", logo: "FRR", accent: "#057584" },
+  { name: "Loki", logo: "Lk", accent: "#f46800" },
+  { name: "k6", logo: "k6", accent: "#7d64ff" },
+  { name: "Docker Swarm", logo: "Sw", icon: devicon("docker"), accent: "#2496ed" },
   { name: "C", logo: "C", icon: devicon("c"), accent: "#00599c" },
   { name: "HTML5", logo: "H5", icon: devicon("html5"), accent: "#e34f26" },
   { name: "CSS3", logo: "C3", icon: devicon("css3"), accent: "#1572b6" },
@@ -476,6 +559,21 @@ export const projects: Project[] = [
     ],
     image: "assets/projects/ha-storage-platform/ha-storage-platform-hero.webp",
     video: "assets/projects/ha-storage-platform/ha-storage-platform-preview",
+    diagram: "assets/projects/ha-storage-platform/ha-storage-platform-diagram.svg",
+    lessons: [
+      {
+        title: "The node that looked healthy but wasn't",
+        text: "After a node restart under load, its container and self-heal daemon were up but its storage process was not, so 2,000+ files could not heal and the volume was silently down to 2 copies. Cause: the process's PID file survived the restart, PIDs start again from small numbers in a new container, and the old PID matched another live process, so GlusterFS thought it was running. Fix: clear stale PID files at start and force-start a brick still offline after 25 s. I only caught it because the test waits for the heal backlog to reach zero, not just for the container to be up.",
+      },
+      {
+        title: "A dashboard that said 3 of 3 with a node down",
+        text: "When a peer disconnects, GlusterFS's status output leaves its brick out instead of marking it offline. My exporter only updated the bricks it saw, so the dead one kept its last value: online. Fix: take the brick list from the volume's configuration and mark every brick not reported online as down. A metric that is never updated is not fine, it is stale; the test now fails if the brick alert doesn't fire.",
+      },
+      {
+        title: "Upgrading Kubernetes broke two things the same day",
+        text: "Post-quantum TLS needed a newer Traefik, so I moved k3s from 1.31 to 1.36. The tests then showed Falco killed for memory one second after starting (its eBPF buffers now count against the pod: smaller buffers and a 1 Gi limit fixed it), and every API request failing with a 500 because an OpenTelemetry release published that afternoon broke FastAPI's telemetry (pinned to the previous version).",
+      },
+    ],
     icon: DatabaseZap,
     assetHint: "public/assets/projects/ha-storage-platform/",
   },
@@ -492,8 +590,24 @@ export const projects: Project[] = [
       "Did it alone as a course project (Enterprise Server Administration): the lab, the Ansible roles, the load generator, the failure tests and a live dashboard. The tests also showed what the documentation does not: my own monitoring was slowing the repair down, admin commands failed silently when the cluster was busy, and after a snapshot restore the GlusterFS service could not start after a reboot. Each one is fixed and written up. It is a lab on one laptop, not a production system.",
     tech: ["GlusterFS", "Ansible", "Debian", "LVM", "XFS", "systemd", "VirtualBox", "Python", "PowerShell"],
     links: [{ label: "LinkedIn", href: "https://www.linkedin.com/posts/mohamed-aziz-guenni_for-my-enterprise-server-administration-course-activity-7539734683593510912-Vwf6", status: "available" }],
+    featured: true,
     image: "assets/projects/glusterfs-recovery/glusterfs-recovery-hero.webp",
     video: "assets/projects/glusterfs-recovery/glusterfs-recovery-preview",
+    diagram: "assets/projects/glusterfs-recovery/glusterfs-recovery-diagram.svg",
+    lessons: [
+      {
+        title: "My own monitoring slowed the repair down",
+        text: "Every GlusterFS admin command takes a cluster-wide lock. My recorder polled the cluster every 2 seconds, so the test's own commands collided with it and failed with \"Another transaction is in progress\". My scripts didn't check the answers and went on, leaving the cluster degraded. Fix: every critical command is retried while the lock is busy, and the test stops if it does not report success.",
+      },
+      {
+        title: "The service that couldn't start after a reboot",
+        text: "After a snapshot restore, the bricks live under /run, which is emptied at every boot, so after a reboot glusterd tried to remount the previous restore's bricks and refused to start. My check missed it at first because long paths wrapped onto two lines in the status output. Fix: a small script run by systemd before glusterd mounts every snapshot volume where glusterd expects it, deployed with Ansible and checked with another reboot.",
+      },
+      {
+        title: "A 69-second freeze, explained",
+        text: "A server that loses power sends no TCP reset, so clients wait for GlusterFS's 42 s ping timeout before moving on: the client froze for 69.3 s. With the timeout lowered to 10 s, the same power cut cost 15.7 s and 0 failed operations out of 20,987.",
+      },
+    ],
     icon: HardDrive,
     assetHint: "public/assets/projects/glusterfs-recovery/",
   },
@@ -531,6 +645,7 @@ export const projects: Project[] = [
     ],
     image: "assets/projects/fibertwin-ops/fibertwin-ops-hero.webp",
     video: "assets/projects/fibertwin-ops/fibertwin-ops-preview",
+    diagram: "assets/projects/fibertwin-ops/fibertwin-ops-diagram.svg",
     icon: Network,
     assetHint: "public/assets/projects/fibertwin-ops/",
   },
@@ -581,7 +696,6 @@ export const projects: Project[] = [
       { label: "GitHub", href: "https://github.com/azyzex/Rehearsal", status: "available" },
       { label: "LinkedIn", href: "https://www.linkedin.com/posts/mohamed-aziz-guenni_vscode-postgresql-databases-ugcPost-7510322297979944960-W8Iv", status: "available" },
     ],
-    featured: true,
     image: "assets/projects/rehearsal/rehearsal-hero.webp",
     video: "assets/projects/rehearsal/rehearsal-preview",
     icon: DatabaseZap,
@@ -654,59 +768,12 @@ export const projects: Project[] = [
     links: [
       { label: "LinkedIn", href: "https://www.linkedin.com/posts/mohamed-aziz-guenni_webdevelopment-nodejs-react-activity-7493001749671190528-qLE2", status: "available" },
     ],
+    codeNote: "The code is not public; the LinkedIn post shows the game running.",
     featured: true,
     image: "assets/projects/the-roof/the-roof-hero.webp",
     video: "assets/projects/the-roof/the-roof-preview",
     icon: Gamepad2,
     assetHint: "public/assets/projects/the-roof/",
-  },
-  {
-    slug: "pitchup",
-    title: "PitchUp",
-    date: "Jul 2025",
-    category: "Next.js / event platform",
-    summary:
-      "A French-language platform for a public-speaking and pitch-coaching programme, with event pages and a working contact pipeline.",
-    details:
-      "PitchUp presents a coaching offer built around communication and presentation skills — why communication matters, how to improve the way you present, and how to become a confident, persuasive speaker. It spans sections for the programme, coaching, partners, feedback, and news, plus per-event detail pages on dynamic routes and a contact form that delivers real email through an Express and Nodemailer API route.",
-    role:
-      "Built the Next.js App Router frontend, the section components and animations, the dynamic event routes, and the contact API with email delivery.",
-    tech: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "Express",
-      "Nodemailer",
-      "Framer Motion",
-    ],
-    links: [
-      { label: "LinkedIn", href: "https://www.linkedin.com/posts/mohamed-aziz-guenni_a-project-that-never-made-it-to-launch-pitchup-share-7494718735862304768-MrZe", status: "available" },
-    ],
-    image: "assets/projects/pitchup/pitchup-hero.webp",
-    video: "assets/projects/pitchup/pitchup-preview",
-    icon: Presentation,
-    assetHint: "public/assets/projects/pitchup/",
-  },
-  {
-    slug: "gdg-techfest",
-    title: "GDG Monastir TechFest 2026",
-    date: "Apr 2026",
-    category: "Event website / community",
-    summary:
-      "The website for GDG Monastir's TechFest 2026 — home, event programme, about, and partners, backed by Firebase.",
-    details:
-      "Built for the Google Developer Group Monastir community event. The site carries a landing page, the event programme, an about section, and a partners showcase, wired to Firebase and shipped as a static single-page app.",
-    role:
-      "Contributed to the React and TypeScript frontend: page structure, styling, routing, and Firebase wiring, as part of the GDG Monastir team.",
-    tech: ["React", "TypeScript", "Vite", "Firebase", "React Router", "Framer Motion"],
-    links: [
-      { label: "LinkedIn", href: "https://www.linkedin.com/posts/mohamed-aziz-guenni_gdg-website-of-techfest-2026-ugcPost-7494722371380244480-JV_Q", status: "available" },
-    ],
-    image: "assets/projects/gdg-techfest/gdg-techfest-hero.webp",
-    video: "assets/projects/gdg-techfest/gdg-techfest-preview",
-    icon: CalendarDays,
-    assetHint: "public/assets/projects/gdg-techfest/",
   },
   {
     slug: "printedfeeling",
@@ -743,16 +810,17 @@ export const projects: Project[] = [
   {
     slug: "promptprotect",
     title: "PromptProtect",
-    date: "2026",
+    date: "Mar 2026 - May 2026",
     category: "AI security / browser extension",
     summary:
-      "A Chrome extension that helps prevent accidental secret and PII leaks in web-based LLM chat tools.",
+      "A Chrome extension that stops you from pasting an API key, a private key or personal data into ChatGPT, Claude or Gemini, and offers a redacted version instead.",
     details:
-      "PromptProtect watches supported chat composers locally, detects likely secrets before send, and adds a review step with redaction modes, attachment scanning, and local-only analytics.",
+      "PromptProtect watches the message box on ChatGPT, Claude and Gemini. It checks text as you paste it and again on send, and scans common text attachments: API keys (OpenAI-style, AWS, GitHub tokens), JWTs and PEM private keys, secret assignments, bearer tokens and database connection strings, emails, phone numbers, and your own regex rules. When something is flagged, a review step highlights each match and offers three fixes: a safe rewrite (the key becomes <OPENAI_API_KEY>), a mask or a full redaction, or Ignore Once & Send. Detection is 100% local, the extension only runs on an allowlist of sites, and its logs keep counts and rule names, never the sensitive text.",
     role:
-      "Built as a recent TypeScript project focused on safer AI workflows and practical developer security.",
+      "Designed and built it alone: the detection engine and redaction helpers, composer detection for each chat site, paste and attachment scanning, the review modal, the popup with per-site profiles, allowlists, rule packs and a prompt test lab, the side panel, and the landing page.",
     tech: ["TypeScript", "Chrome Extension", "Local Detection", "AI Safety"],
     links: [
+      { label: "Live", href: "https://azyzex.github.io/PromptProtect/", status: "available" },
       { label: "GitHub", href: "https://github.com/azyzex/PromptProtect", status: "available" },
       { label: "LinkedIn", href: "https://www.linkedin.com/posts/mohamed-aziz-guenni_security-appsec-llm-share-7457141997162778624-_tu7/", status: "available" },
     ],
@@ -891,7 +959,7 @@ export const projects: Project[] = [
   {
     slug: "rfid-smart-lock",
     title: "RFID Smart Lock System",
-    date: "2024 - Present",
+    date: "Nov 2024 - Dec 2024",
     category: "IoT / access control",
     summary:
       "An RFID access-control system with web-based admin management, access logs, and hardware integration.",
@@ -940,7 +1008,7 @@ export const projects: Project[] = [
   {
     slug: "peakphysique",
     title: "PeakPhysique",
-    date: "2025 - Present",
+    date: "Sep 2024",
     category: "Android / health calculator",
     summary:
       "An Android health calculator app for BMI, BMR, ideal weight, and related health metrics.",
@@ -983,6 +1051,16 @@ export const projects: Project[] = [
 // older ones point at the activity page.
 export const footnotes: Footnote[] = [
   {
+    id: "gdg-techfest",
+    title: "GDG Monastir TechFest 2026 website",
+    context: "Google Developer Group Monastir · team project",
+    date: "Apr 2026",
+    note: "The website for GDG Monastir's TechFest 2026: landing page, event programme, about and partners, as a React single-page app backed by Firebase. I worked on page structure, styling, routing and the Firebase wiring. Built for the club, so there is no public repository.",
+    tech: ["React", "TypeScript", "Vite", "Firebase"],
+    link: { label: "LinkedIn post", href: "https://www.linkedin.com/posts/mohamed-aziz-guenni_gdg-website-of-techfest-2026-ugcPost-7494722371380244480-JV_Q", status: "available" },
+    image: "assets/projects/gdg-techfest/gdg-techfest-hero.webp",
+  },
+  {
     id: "wdm-qos",
     contributors: [people.salsabil],
     title: "Priority rules for a full optical network",
@@ -1020,6 +1098,16 @@ export const footnotes: Footnote[] = [
     note: "A prototype that keeps a small business's side of a deal in order from the day it's signed, so if a client stops paying, the evidence file is already complete. Built in 24 hours with Anis Dakhlaoui, Bedis Bensaid and Ahmed S.",
     tech: ["Hackathon prototype", "Legal tech"],
     link: { label: "LinkedIn", href: "https://www.linkedin.com/in/mohamed-aziz-guenni/recent-activity/all/", status: "available" },
+  },
+  {
+    id: "pitchup",
+    title: "PitchUp",
+    context: "Web platform · never launched",
+    date: "Jul 2025",
+    note: "A French-language site for a public-speaking and pitch-coaching programme: programme, coaching, partners and news sections, per-event pages on dynamic routes, and a contact form that sends real email through an Express and Nodemailer API route. The programme never launched, so there is no live version.",
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Express", "Nodemailer"],
+    link: { label: "LinkedIn post", href: "https://www.linkedin.com/posts/mohamed-aziz-guenni_a-project-that-never-made-it-to-launch-pitchup-share-7494718735862304768-MrZe", status: "available" },
+    image: "assets/projects/pitchup/pitchup-hero.webp",
   },
   {
     id: "swarm-orchestration",
@@ -1117,14 +1205,12 @@ export const experience: TimelineItem[] = [
 
 export const education: TimelineItem[] = [
   {
-    title: "Professional Master's in Networks Engineering",
-    organization: "Higher Institute of Computer Science of Mahdia",
+    title: "Professional Master's in Network Expertise – Network & Information Systems Security",
+    organization: "Higher Institute of Computer Science of Mahdia (ISIMa)",
     date: "Sep 2025 - Present",
     summary:
-      "Ongoing master's degree with networks/security-related engineering focus.",
-    points: [
-      "Related specialization: network expertise, computer and information systems security, and information assurance.",
-    ],
+      "Networks, network and information systems security, server administration and cloud infrastructure.",
+    points: [],
     icon: GraduationCap,
   },
   {
@@ -1144,8 +1230,8 @@ export const education: TimelineItem[] = [
     organization: "Grombalia High School",
     date: "Sep 2021 - Jun 2022",
     summary:
-      "Completed baccalaureate studies in computer science before entering computer engineering.",
-    points: ["Publicly included as requested."],
+      "Baccalaureate in Computer Science, with honours (mention Assez Bien).",
+    points: [],
     icon: BookOpen,
   },
 ];
@@ -1199,84 +1285,84 @@ export const certificates: Certificate[] = [
   {
     title: "Overview of AI",
     issuer: "Huawei ICT Academy",
-    date: "Certificate of Completion",
+    date: "Jun 2025",
     file: "assets/certificates/huawei-ict-certificate-of-completion-overview-of-ai.webp",
     status: "verified",
   },
   {
     title: "Introduction to Modern AI",
     issuer: "Cisco",
-    date: "Certificate",
+    date: "Feb 2025",
     file: "assets/certificates/cisco-introduction-to-modern-ai.webp",
     status: "verified",
   },
   {
     title: "Introduction to Cybersecurity",
     issuer: "Cisco",
-    date: "Certificate",
+    date: "Jan 2025",
     file: "assets/certificates/i2c-cisco-introduction-to-cybersecurity-certificate.webp",
     status: "verified",
   },
   {
-    title: "Generative AI",
+    title: "Generative AI Fundamentals",
     issuer: "Databricks",
-    date: "Certificate",
+    date: "Feb 2025 - valid to Feb 2027",
     file: "assets/certificates/databricks-generative-ai-certificate.webp",
     status: "verified",
   },
   {
     title: "Digital Skills: Artificial Intelligence",
     issuer: "FutureLearn",
-    date: "Certificate",
+    date: "Jan 2025",
     file: "assets/certificates/futurelearn-digital-skills-artificial-intelligence-certificate.webp",
     status: "verified",
   },
   {
     title: "Introduction to Generative AI",
     issuer: "Google Cloud",
-    date: "Certificate",
+    date: "Sep 2024",
     file: "assets/certificates/google-cloud-introduction-to-generative-ai.webp",
     status: "verified",
   },
   {
     title: "Introduction to Machine Learning for Earth Observation",
     issuer: "EO College",
-    date: "Certificate",
+    date: "Feb 2025",
     file: "assets/certificates/eo-college-machine-learning-for-earth-observation-certificate.webp",
     status: "verified",
   },
   {
     title: "Information Security",
     issuer: "OpenLearn",
-    date: "Statement of Participation",
+    date: "Jan 2025",
     file: "assets/certificates/openlearn-information-security-certificate.webp",
     status: "verified",
   },
   {
     title: "Accelerating Deep Learning with GPUs",
     issuer: "IBM",
-    date: "Certificate",
+    date: "Jan 2025",
     file: "assets/certificates/ibm-accelerating-deep-learning-with-gpus-certificate.webp",
     status: "verified",
   },
   {
     title: "Career Essentials in GitHub Professional Certificate",
     issuer: "LinkedIn Learning",
-    date: "Professional Certificate",
+    date: "Feb 2025",
     file: "assets/certificates/linkedin-learning-career-essentials-in-github-certificate.webp",
     status: "verified",
   },
   {
     title: "Figma",
     issuer: "LottieFiles",
-    date: "Certificate",
+    date: "Apr 2025",
     file: "assets/certificates/lottiefiles-figma-certificate.webp",
     status: "verified",
   },
   {
     title: "Backend Engineering with Node.js",
     issuer: "Manara",
-    date: "Certificate",
+    date: "Jun 2025",
     file: "assets/certificates/manara-backend-engineering-with-nodejs.webp",
     status: "verified",
   },
@@ -1297,63 +1383,63 @@ export const certificates: Certificate[] = [
   {
     title: "Big Data Hadoop Course",
     issuer: "Udemy",
-    date: "Certificate",
+    date: "Nov 2024",
     file: "assets/certificates/udemy-big-data-hadoop-course.webp",
     status: "verified",
   },
   {
     title: "Internet of Things Online Course",
     issuer: "Udemy",
-    date: "Certificate",
+    date: "Oct 2024",
     file: "assets/certificates/udemy-internet-of-things-online-course-certificate.webp",
     status: "verified",
   },
   {
     title: "Python Developer Essentials Immersive Bootcamp for 2024",
     issuer: "Udemy",
-    date: "Certificate",
+    date: "Jun 2024",
     file: "assets/certificates/udemy-python-developer-essentials-bootcamp-2024-certificate.webp",
     status: "verified",
   },
   {
     title: "Python Face Recognition",
     issuer: "Udemy",
-    date: "Certificate",
+    date: "Jun 2024",
     file: "assets/certificates/udemy-python-face-recognition-certificate.webp",
     status: "verified",
   },
   {
     title: "Python Performance Optimisation",
     issuer: "Udemy",
-    date: "Certificate",
+    date: "Jun 2024",
     file: "assets/certificates/udemy-python-performance-optimisation-certificate.webp",
     status: "verified",
   },
   {
     title: "Python Programming Masterclass",
     issuer: "Udemy",
-    date: "Certificate",
+    date: "Jul 2024",
     file: "assets/certificates/udemy-python-programming-masterclass-certificate.webp",
     status: "verified",
   },
   {
     title: "Unsupervised Learning: Clustering",
     issuer: "upGrad",
-    date: "Certificate",
+    date: "Mar 2025",
     file: "assets/certificates/upgrad-unsupervised-learning-clustering.webp",
     status: "verified",
   },
   {
-    title: "Certificate of Appreciation",
-    issuer: "Elite",
-    date: "Certificate",
+    title: "Certificate of Appreciation (Content Creator)",
+    issuer: "Elite Council Entourage",
+    date: "2023 - 2024",
     file: "assets/certificates/elite-certificate-of-appreciation.webp",
     status: "verified",
   },
   {
-    title: "Edraak Certificate",
+    title: "Agile Methodology",
     issuer: "Edraak",
-    date: "Certificate",
+    date: "Feb 2025",
     file: "assets/certificates/edraak.webp",
     status: "verified",
   },
@@ -1374,7 +1460,7 @@ export const recommendations: Recommendation[] = [
     profileUrl: linkedInRecommendationsUrl,
   },
   {
-    name: "Anis Dakhloui",
+    name: "Anis Dakhlaoui",
     role: "Full Stack Engineer | AI Enthusiast | IT Consultant | Multilingual (EN/FR/AR)",
     quote:
       "I had the pleasure of working with Aziz at Nes Academy. He is a driven and dedicated professional who consistently brings positive energy and strong creativity to the team. His ability to generate innovative ideas makes him a valuable asset in any environment. I highly recommend him for any opportunity.",

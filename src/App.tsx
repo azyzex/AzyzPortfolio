@@ -1,5 +1,4 @@
 import { About } from "./components/About";
-import { AllProjects } from "./components/AllProjects";
 import { Contact } from "./components/Contact";
 import { Course } from "./components/Course";
 import { Footer } from "./components/Footer";
@@ -8,7 +7,11 @@ import { Hero } from "./components/Hero";
 import { Projects } from "./components/Projects";
 import { Proof } from "./components/Proof";
 import { SkillsTimeline } from "./components/SkillsTimeline";
+import { lazy, Suspense } from "react";
 import { useHashRoute, useRouteScroll } from "./utils/router";
+
+// The project archive is a separate page (#/projects), so it is its own chunk.
+const AllProjects = lazy(() => import("./components/AllProjects").then((mod) => ({ default: mod.AllProjects })));
 
 export default function App() {
   const route = useHashRoute();
@@ -19,7 +22,9 @@ export default function App() {
       <Header />
       <main>
         {route === "projects" ? (
-          <AllProjects />
+          <Suspense fallback={<div className="route-loading" aria-busy="true" />}>
+            <AllProjects />
+          </Suspense>
         ) : (
           <>
             <Hero />

@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { languageNames, languages, useLanguage } from "../i18n/language";
 import { spring } from "../utils/motion";
 

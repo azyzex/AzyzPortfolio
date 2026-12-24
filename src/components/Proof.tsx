@@ -1,5 +1,5 @@
 import { ExternalLink, FileSearch, MessageSquareQuote } from "lucide-react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { certificates, type Recommendation } from "../data/portfolio";
 import { useLanguage } from "../i18n/language";
 import { useContent } from "../i18n/useContent";

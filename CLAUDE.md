@@ -5,8 +5,12 @@ Guidance for Claude Code when working in this repository.
 ## What this is
 
 Personal portfolio website for **Mohamed Aziz Guenni** ("Aziz") — a Tunisian
-Full-Stack Web & Mobile Developer (Computer Engineering grad, currently doing a
-Professional Master's in Networks Engineering). A single-page marketing site
+Computer Engineering graduate doing a Professional Master's in Network Expertise
+(Network & Information Systems Security) at ISIMa. **Positioning (Dec 2026):
+"Network & Infrastructure Security"** — infrastructure, networks and security
+first, but he still builds web and mobile apps and the site must keep saying so. Do not
+reintroduce "Full-Stack Web & Mobile Developer" wording, and do not add "looking
+for a PFE/internship" lines: the copy is meant to stay valid for years. A single-page marketing site
 (plus a hash-routed project archive) presenting his bio, tech stack, projects,
 certificates, LinkedIn recommendations, contact options, and his Udemy course.
 
@@ -20,7 +24,11 @@ certificates, LinkedIn recommendations, contact options, and his Udemy course.
 ## Stack
 
 - **React 19** + **TypeScript** (`~5.7`), built with **Vite 6**
-- **framer-motion** for all animation (entrance reveals, hover, marquees)
+- **framer-motion** for all animation (entrance reveals, hover, marquees).
+  Components import `m as motion` (never the full `motion`); `main.tsx` wraps
+  the app in `<LazyMotion strict>` and loads `domMax` as its own chunk from
+  `src/utils/motionFeatures.ts`. A plain `motion` import throws under `strict`.
+- The project archive (`AllProjects`) is `React.lazy`-loaded in `App.tsx`.
 - **lucide-react** for icons
 - **Tailwind CSS 3** is installed but the UI is styled **entirely by hand-written
   CSS** in `src/styles.css` (BEM-ish class names like `.work-piece`,
@@ -77,17 +85,24 @@ exports; components are presentational and map over it. To change site
 content, edit this file, not the components. Key exports:
 
 - `profile` — name, title, location, email, phone, bio, photo, availability.
-  `profile.email` (`azizguenni0@gmail.com`) is correct — don't "fix" it.
+  `profile.email` (`mohamedazizguenni@gmail.com`, his Google account email since 24 Dec 2026; the old `azizguenni0@gmail.com` still receives mail) is correct — don't "fix" it.
 - `navItems` — header navigation (Header imports it).
-- `techItems` — the flat tech list in the Skills marquee (devicon CDN logos,
-  per-item `accent` colour).
-- `projects: Project[]` — 21 projects, newest first. All have a 16:10 WebP
+- `techItems` — the flat tech list in the Skills marquee (per-item `accent`
+  colour). Logos are self-hosted in `public/assets/tech/`, copied from a pinned
+  devicon release by `npm run fetch:icons` — rerun it after adding a
+  `devicon("name")` entry.
+- `services`, `skillGroups`, `focusAreas`, `experience`, `education` are kept
+  up to date but are **not rendered** anywhere yet.
+- `projects: Project[]` — 19 projects, newest first. All have a 16:10 WebP
   `image`. `featured: true` ones surface on the home page (**only the first 4
-  featured** are shown, in array order). Aziz chose them on 2026-10-04:
-  Rehearsal, The Roof, Printed Feeling, TunIA. Optional `video` — see "Project videos" below.
+  featured** are shown, in array order). Aziz chose them on 2026-12-24:
+  GlusterFS Recovery Lab, The Roof, Printed Feeling, TunIA.
+  Optional `diagram` (SVG, shown as a third page of the dialog's media gallery),
+  `lessons` ("What broke, and how I fixed it" write-ups) and `codeNote` (why
+  there is no public code). Optional `video` — see "Project videos" below.
 - `footnotes: Footnote[]` — small, basic or unfinished work (Master's labs, course
-  projects, a hackathon prototype) that Aziz wants shown but not as project
-  cards. Rendered only in the archive's footnotes dialog. Links go to the
+  projects, a hackathon prototype, PitchUp and the GDG TechFest site) that Aziz
+  wants shown but not as project cards. Optional `image` = thumbnail. Rendered only in the archive's footnotes dialog. Links go to the
   LinkedIn post where its URL was found, else to his LinkedIn activity page.
 - `people` + `contributors?: Person[]` (on projects and footnotes) — who Aziz
   built something with, from his LinkedIn project contributors. Rendered by
@@ -275,3 +290,13 @@ Git-ignored local staging folders (never shipped): `_intake/`, `thumbnails/`.
   via `--mono`, dotted-grid background, tactile decoration (tilted cards,
   sticky notes, tape strips) — laid out with grid/flex, never free-floating
   absolute positioning.
+
+## SEO
+
+- `index.html`: title/description/Open Graph tags, `hreflang` alternates
+  (French is `?lang=fr`, read by `LanguageProvider`), and a JSON-LD `Person`.
+- `public/sitemap.xml` lists both language URLs. There is no `robots.txt`:
+  on a GitHub Pages project site it would sit under `/AzyzPortfolio/`, where
+  crawlers never look. Submit the sitemap in Google Search Console instead.
+- The CV download (`public/assets/cv/cv guenni mohamed aziz.pdf`) is the EN + FR
+  "portfolio" variant from the CV builder in the PFE folder, merged into one PDF.

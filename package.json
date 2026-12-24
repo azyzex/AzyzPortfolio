@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "generate:og": "node scripts/generate-og-image.mjs",
-    "optimize:images": "node scripts/optimize-images.mjs"
+    "optimize:images": "node scripts/optimize-images.mjs",
+    "fetch:icons": "node scripts/fetch-tech-icons.mjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "^5.0.0",

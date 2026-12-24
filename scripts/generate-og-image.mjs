@@ -62,16 +62,16 @@ const background = `
         stroke="${TEAL}" stroke-opacity="0.28" stroke-width="2" />
 
   <text x="80" y="176" font-family="${SANS}" font-size="23" font-weight="700"
-        letter-spacing="4.6" fill="${TEAL_DARK}">FULL-STACK WEB &amp; MOBILE DEVELOPER</text>
+        letter-spacing="4.6" fill="${TEAL_DARK}">NETWORK &amp; INFRASTRUCTURE SECURITY</text>
 
   <text x="76" y="282" font-family="${SANS}" font-size="67" font-weight="800"
         letter-spacing="-2.6" fill="${INK}">Mohamed Aziz Guenni</text>
 
   <text x="80" y="360" font-family="${SERIF}" font-size="37" font-style="italic"
-        fill="${TEAL_DARK}">clear, useful, easy to trust</text>
+        fill="${TEAL_DARK}">built, then broken on purpose</text>
 
-  <text x="80" y="428" font-family="${SANS}" font-size="27" fill="${MUTED}">Web, mobile, and AI products —</text>
-  <text x="80" y="468" font-family="${SANS}" font-size="27" fill="${MUTED}">from queue platforms to AI assistants.</text>
+  <text x="80" y="428" font-family="${SANS}" font-size="27" fill="${MUTED}">Kubernetes, GlusterFS, network automation</text>
+  <text x="80" y="468" font-family="${SANS}" font-size="27" fill="${MUTED}">and runtime security, measured under failure.</text>
 
   <rect x="80" y="530" width="54" height="3" rx="1.5" fill="${TEAL}" />
   <text x="80" y="578" font-family="${SANS}" font-size="23" font-weight="700"

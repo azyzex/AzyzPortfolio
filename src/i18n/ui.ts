@@ -9,7 +9,7 @@
  */
 const en = {
   meta: {
-    title: "Mohamed Aziz Guenni | Full-Stack Web & Mobile Developer",
+    title: "Mohamed Aziz Guenni | Network & Infrastructure Security",
   },
   language: {
     switchLabel: "Language",
@@ -35,27 +35,27 @@ const en = {
   },
   hero: {
     greeting: "Hi, I'm Aziz.",
-    intro: "I design and build web, mobile, and AI products that feel clear, useful, and easy to trust.",
+    intro: "I design, automate and secure infrastructure, then break it on purpose to prove it holds. I also build web and mobile apps.",
     viewWork: "View work",
     actions: "Primary actions",
     scrollCue: "Scroll to work",
   },
   about: {
-    title: "I care about the shape of useful things.",
+    title: "If I haven't measured it, it isn't done.",
     description:
-      "A little product thinking, a little engineering grit, and a lot of attention to how people actually use software.",
+      "Networks, servers, and the web and mobile apps that run on them, tested the way they actually fail.",
     noteKicker: "currently",
     noteText: "doing master's",
   },
   skills: {
     title: "Tech & tools I use.",
     description:
-      "The languages, frameworks, and tools I reach for across web, mobile, AI, and connected systems.",
+      "What I use to build, automate, secure and monitor infrastructure, and the development stack I started with.",
     stack: "Technology stack",
   },
   projects: {
-    title: "Selected work, shaped like product stories.",
-    description: "A few selected products, shown large and up close — the work I'm most proud of.",
+    title: "Selected work, shown up close.",
+    description: "Infrastructure I broke on purpose, and products people use. The work I'm most proud of.",
     viewGithub: "View GitHub",
     seeAll: (count: number) => `See all ${count} projects`,
     openInArchive: (title: string) => `${title} — open in the projects page`,
@@ -116,10 +116,13 @@ const en = {
     titleStart: "Everything I've",
     titleEm: "built.",
     intro: (count: number) =>
-      `${count} projects — web platforms, mobile apps, AI tools, real-time systems, developer tooling, and connected hardware. Open any card for the full story.`,
+      `${count} projects — infrastructure, networks and security first, then the developer tools, web and mobile apps and connected hardware I built before. Open any card for the full story.`,
     viewDetails: (title: string) => `${title} — view details`,
     readStory: "Read the story",
     whatIDid: "What I did",
+    whatBroke: "What broke, and how I fixed it",
+    diagram: "Diagram",
+    diagramAlt: (title: string) => `${title} architecture diagram`,
     builtWith: "Built with",
     madeWith: "Made together with",
     withPeople: (names: string) => `With ${names}`,
@@ -141,7 +144,7 @@ const en = {
     dialogKicker: "Footnotes",
     dialogTitle: "The small stuff.",
     dialogLead:
-      "Course labs, a hackathon prototype and a few experiments. Too small, too basic or too unfinished to sit with the projects above, but a lot of the learning happened here.",
+      "Course labs, a hackathon prototype, two earlier web projects and a few experiments. Too small, too basic or too unfinished to sit with the projects above, but a lot of the learning happened here.",
   },
 };
 
@@ -149,7 +152,7 @@ export type UiStrings = typeof en;
 
 const fr: UiStrings = {
   meta: {
-    title: "Mohamed Aziz Guenni | Développeur Full-Stack Web & Mobile",
+    title: "Mohamed Aziz Guenni | Réseaux & sécurité des infrastructures",
   },
   language: {
     switchLabel: "Langue",
@@ -176,28 +179,28 @@ const fr: UiStrings = {
   hero: {
     greeting: "Salut, moi c'est Aziz.",
     intro:
-      "Je conçois et développe des produits web, mobiles et IA clairs, utiles et dignes de confiance.",
+      "Je conçois, automatise et sécurise des infrastructures, puis je les casse exprès pour prouver qu'elles tiennent. Je développe aussi des applications web et mobiles.",
     viewWork: "Voir mes projets",
     actions: "Actions principales",
     scrollCue: "Aller aux projets",
   },
   about: {
-    title: "Ce qui m'importe, c'est la forme des choses utiles.",
+    title: "Tant que ce n'est pas mesuré, ce n'est pas fini.",
     description:
-      "Un peu de réflexion produit, beaucoup de rigueur technique, et une vraie attention à la façon dont les gens utilisent un logiciel.",
+      "Les réseaux, les serveurs, et les applications web et mobiles qui tournent dessus, testés comme ils tombent vraiment en panne.",
     noteKicker: "en ce moment",
     noteText: "en master",
   },
   skills: {
     title: "Les technos et outils que j'utilise.",
     description:
-      "Les langages, frameworks et outils vers lesquels je me tourne pour le web, le mobile, l'IA et les systèmes connectés.",
+      "Ce que j'utilise pour construire, automatiser, sécuriser et superviser une infrastructure, et la stack de développement par laquelle j'ai commencé.",
     stack: "Stack technique",
   },
   projects: {
-    title: "Une sélection de projets, racontés comme des produits.",
+    title: "Une sélection de projets, vus de près.",
     description:
-      "Quelques projets choisis, montrés en grand et de près — ceux dont je suis le plus fier.",
+      "Des infrastructures cassées exprès, et des produits que des gens utilisent. Ce dont je suis le plus fier.",
     viewGithub: "Voir GitHub",
     seeAll: (count) => `Voir les ${count} projets`,
     openInArchive: (title) => `${title} — ouvrir dans la page des projets`,
@@ -259,10 +262,13 @@ const fr: UiStrings = {
     titleStart: "Tout ce que j'ai",
     titleEm: "construit.",
     intro: (count) =>
-      `${count} projets — plateformes web, applications mobiles, outils IA, systèmes temps réel, outils pour développeurs et objets connectés. Ouvrez une carte pour découvrir toute l'histoire.`,
+      `${count} projets — infrastructure, réseaux et sécurité d'abord, puis les outils pour développeurs, applications web et mobiles et objets connectés réalisés avant. Ouvrez une carte pour découvrir toute l'histoire.`,
     viewDetails: (title) => `${title} — voir les détails`,
     readStory: "Lire l'histoire",
     whatIDid: "Mon rôle",
+    whatBroke: "Ce qui a cassé, et comment je l'ai réparé",
+    diagram: "Schéma",
+    diagramAlt: (title) => `Schéma d'architecture de ${title}`,
     builtWith: "Réalisé avec",
     madeWith: "Fait à plusieurs, avec",
     withPeople: (names) => `Avec ${names}`,
@@ -284,7 +290,7 @@ const fr: UiStrings = {
     dialogKicker: "Notes de bas de page",
     dialogTitle: "Les petits projets.",
     dialogLead:
-      "Des travaux pratiques, un prototype de hackathon et quelques expériences. Trop petits, trop simples ou pas assez aboutis pour figurer avec les projets ci-dessus, mais c'est souvent là que j'ai le plus appris.",
+      "Des travaux pratiques, un prototype de hackathon, deux anciens projets web et quelques expériences. Trop petits, trop simples ou pas assez aboutis pour figurer avec les projets ci-dessus, mais c'est souvent là que j'ai le plus appris.",
   },
 };
 

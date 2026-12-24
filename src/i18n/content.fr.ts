@@ -14,6 +14,8 @@ type ProjectText = {
   summary: string;
   details: string;
   role: string;
+  lessons?: { title: string; text: string }[];
+  codeNote?: string;
 };
 
 type FootnoteText = {
@@ -23,11 +25,11 @@ type FootnoteText = {
 };
 
 export const profileFr = {
-  title: "Développeur Full-Stack Web & Mobile",
+  title: "Réseaux & sécurité des infrastructures",
   location: "Grombalia, Nabeul, Tunisie",
-  bio: "Je suis ingénieur en informatique et actuellement en master, spécialisé dans le développement web full-stack, les applications mobiles et les logiciels basés sur l'IA. Mes projets vont des plateformes de gestion de files d'attente aux applications mobiles d'enquête, en passant par des outils de chat IA, des systèmes de transfert de fichiers sécurisés, des logiciels d'accessibilité et des projets IoT connectés.",
+  bio: "Je suis en Mastère Professionnel Expert Réseau (sécurité des réseaux et des systèmes d'information) à l'ISIMa, diplômé en Génie Informatique avec mention Très Bien. Je conçois, automatise et sécurise des infrastructures, puis je les mets à l'épreuve en conditions réelles de panne et de charge pour prouver qu'elles tiennent : un stockage répliqué sur Kubernetes, un jumeau des opérations réseau, la détection de menaces à l'exécution, un cluster de stockage cassé exprès.",
   personalNote:
-    "J'aime transformer une idée en produit qui fonctionne, et je passe sans difficulté du frontend au backend, du mobile aux workflows IA et aux systèmes connectés au matériel quand le projet le demande.",
+    "Je ne considère pas un projet comme terminé tant que je ne l'ai pas mesuré : un serveur coupé en plein test, un disque arraché, un test de charge qui tourne pendant ce temps. Je développe aussi des applications web et mobiles : des sites React et Next.js, des applications React Native et Flutter, des API et des tableaux de bord, d'un site e-commerce en production à un jeu multijoueur en temps réel. C'est par là que j'ai commencé, et je continue.",
   availability:
     "Ouvert aux offres d'emploi, stages, missions freelance, au télétravail, aux collaborations, aux opportunités académiques et au networking professionnel.",
 };
@@ -74,6 +76,20 @@ export const projectsFr: Record<string, ProjectText> = {
     details:
       "GlusterFS garde chaque fichier sur trois nœuds (replica 3, déployé avec Ansible) ; une application FastAPI et React tourne sur Kubernetes (k3s) avec PostgreSQL pour les métadonnées, derrière Traefik, avec des NetworkPolicies, des conteneurs non-root en lecture seule et des secrets générés au déploiement. Prometheus, Grafana et Loki montrent la santé et la latence du stockage, avec des alertes routées par Alertmanager ; un petit détecteur Isolation Forest apprend le comportement normal du stockage et explique quel signal a bougé. Argo CD déploie le cluster depuis Git, Falco surveille les conteneurs à l'exécution, Trivy et gitleaks contrôlent chaque changement, et restic sauvegarde le volume et la base de données vers un stockage compatible S3. Mesuré par des tests automatisés sur un runner cloud : avec un nœud de stockage arrêté, le fichier est toujours servi en 0,06-0,12 s avec la même somme de contrôle ; l'alerte de nœud hors service se déclenche en 36-48 s ; un nœud ralenti de 40 ms est repéré par le détecteur en 45 s environ, alors que l'alerte fixe à 500 ms reste muette ; 40 utilisateurs pendant 2,5 minutes avec un nœud tué en cours de route ont donné 11 482 requêtes, 0,01 % d'échecs, et l'API est passée de 2 à 6 pods ; un fichier supprimé des trois copies est restauré en 6 s ; les modifications manuelles du cluster sont annulées par Argo CD en 2-4 s ; un shell ouvert dans un conteneur est détecté par Falco. Le point d'entrée HTTPS utilise un échange de clés post-quantique hybride (X25519MLKEM768, TLS 1.3) avec repli sur les courbes classiques pour les anciens clients ; un test en CI le vérifie à chaque push et une sonde alerte si un changement de configuration le retire (alerte en 44-61 s). Mesuré : le ClientHello post-quantique fait 1 533 octets au lieu de 299, coûte environ 0,13 ms de CPU par poignée de main et rien de visible sur un réseau à 50 ms, alors qu'un client qui envoie la mauvaise part de clé paie un aller-retour complet de plus (103 ms au lieu de 53 ms).",
     role: "Conçu et réalisé seul, uniquement avec des outils gratuits, et testé sur GitHub Actions et GitHub Codespaces : la couche de stockage et son playbook Ansible, l'application, les manifestes Kubernetes, la stack d'observabilité avec un exporteur GlusterFS sur mesure, le détecteur d'anomalies, les sauvegardes et un exercice de restauration, le GitOps et la sécurité à l'exécution, ainsi que les tests de chaos et de charge. Les tests ont révélé de vrais bugs que j'ai corrigés, comme un nœud redémarré dont le processus de stockage ne revenait jamais (un fichier PID obsolète), ce qui laissait le volume sur 2 copies alors qu'il paraissait sain. Ajouter le TLS post-quantique a demandé une mise à jour de Kubernetes, et les tests ont alors repéré Falco tué par manque de mémoire et une nouvelle version de bibliothèque qui faisait échouer chaque requête de l'API le jour de sa sortie. C'est un lab sur une seule machine, pas un système de production multi-serveurs.",
+    lessons: [
+      {
+        title: "Le nœud qui avait l'air sain mais ne l'était pas",
+        text: "Après le redémarrage d'un nœud sous charge, son conteneur et son démon d'auto-réparation tournaient, mais pas son processus de stockage : plus de 2 000 fichiers ne pouvaient pas être réparés et le volume était tombé à 2 copies sans le dire. Cause : le fichier PID du processus survivait au redémarrage, les PID repartent de petits nombres dans un nouveau conteneur, et l'ancien PID correspondait à un autre processus vivant, donc GlusterFS croyait que tout tournait. Correctif : effacer les fichiers PID obsolètes au démarrage et forcer le lancement d'une brique encore hors ligne après 25 s. Je ne l'ai vu que parce que le test attend que la file de réparation soit vide, pas seulement que le conteneur soit démarré.",
+      },
+      {
+        title: "Un tableau de bord qui affichait 3 sur 3 avec un nœud à terre",
+        text: "Quand un pair se déconnecte, la sortie d'état de GlusterFS omet sa brique au lieu de la marquer hors ligne. Mon exporteur ne mettait à jour que les briques qu'il voyait, donc la brique morte gardait sa dernière valeur : en ligne. Correctif : prendre la liste des briques dans la configuration du volume et marquer hors ligne toute brique non signalée en ligne. Une métrique jamais mise à jour n'est pas « bonne », elle est périmée ; le test échoue désormais si l'alerte de brique ne se déclenche pas.",
+      },
+      {
+        title: "Une mise à jour de Kubernetes, deux pannes le même jour",
+        text: "Le TLS post-quantique demandait un Traefik plus récent, j'ai donc passé k3s de 1.31 à 1.36. Les tests ont alors montré Falco tué par manque de mémoire une seconde après son démarrage (ses tampons eBPF comptent maintenant dans la mémoire du pod : des tampons plus petits et une limite à 1 Gi ont réglé le problème), et chaque requête de l'API en erreur 500, parce qu'une version d'OpenTelemetry publiée l'après-midi même cassait la télémétrie de FastAPI (épinglée à la version précédente).",
+      },
+    ],
   },
   "glusterfs-recovery": {
     category: "Infrastructure · Stockage",
@@ -82,6 +98,20 @@ export const projectsFr: Record<string, ProjectText> = {
     details:
       "Quatre serveurs Debian et un client, tous des machines virtuelles, font tourner un volume GlusterFS qui garde chaque fichier en trois exemplaires et que j'ai agrandi à chaud de 1 x 3 à 2 x 3 briques. Ansible installe tout ; chaque brique repose sur un pool LVM thin avec XFS, sur un disque virtuel qu'on peut débrancher pendant que le serveur tourne. Pendant l'extension et les pannes de disque et de courant, un client Python continuait à lire et à écrire en vérifiant chaque lecture avec SHA-256, puis les copies étaient comparées directement sur les briques, en dehors de GlusterFS. Mesuré : un disque arraché d'un serveur en marche a coûté 11,5 s de pause et aucune opération en échec, et sa brique est passée sur un serveur de secours ; un serveur éteint dont le disque a été détruit a figé le client 69,3 s, puis la copie a été reconstruite en 232 s avec 2 465 fichiers corrects sur 2 465 ; baisser un seul délai de 42 s à 10 s a ramené ce gel à 15,7 s ; après un rm -rf et 25 fichiers corrompus, un snapshot a été restauré en 10 s et les 2 000 fichiers sont revenus.",
     role: "Réalisé seul comme projet de cours (Administration des serveurs d'entreprise) : le lab, les rôles Ansible, le générateur de charge, les tests de panne et un tableau de bord en direct. Les tests ont aussi montré ce que la documentation ne dit pas : ma propre supervision ralentissait la réparation, des commandes d'administration échouaient en silence quand le cluster était occupé, et après la restauration d'un snapshot le service GlusterFS ne pouvait plus démarrer au redémarrage. Chaque problème est corrigé et documenté. C'est un lab sur un seul ordinateur portable, pas un système de production.",
+    lessons: [
+      {
+        title: "Ma propre supervision ralentissait la réparation",
+        text: "Chaque commande d'administration GlusterFS prend un verrou sur tout le cluster. Mon enregistreur interrogeait le cluster toutes les 2 secondes, donc les commandes du test entraient en collision avec lui et échouaient avec « Another transaction is in progress ». Mes scripts ne vérifiaient pas les réponses et continuaient, laissant le cluster dégradé. Correctif : chaque commande critique est relancée tant que le verrou est pris, et le test s'arrête si elle ne confirme pas sa réussite.",
+      },
+      {
+        title: "Le service qui ne démarrait plus après un redémarrage",
+        text: "Après la restauration d'un snapshot, les briques vivent sous /run, vidé à chaque démarrage : après un redémarrage, glusterd essayait de remonter les briques de la restauration précédente et refusait de démarrer. Mon contrôle ne l'a pas vu au début, parce que les chemins longs passaient sur deux lignes dans la sortie d'état. Correctif : un petit script lancé par systemd avant glusterd monte chaque volume de snapshot là où glusterd l'attend, déployé avec Ansible et vérifié par un nouveau redémarrage.",
+      },
+      {
+        title: "Un gel de 69 secondes, expliqué",
+        text: "Un serveur qui perd le courant n'envoie pas de reset TCP, donc les clients attendent le délai de 42 s de GlusterFS avant de passer à autre chose : le client s'est figé 69,3 s. Avec ce délai ramené à 10 s, la même coupure de courant a coûté 15,7 s et 0 opération échouée sur 20 987.",
+      },
+    ],
   },
   "fibertwin-ops": {
     category: "Réseaux · NetDevOps",
@@ -130,23 +160,10 @@ export const projectsFr: Record<string, ProjectText> = {
     details:
       "The Roof fait tourner quatre écrans synchronisés, volontairement inégaux : l'écran de contrôle de l'animateur voit la réponse et toutes les commandes, le plateau posé sur la table montre l'image et tous les chronos mais jamais la réponse, le téléphone de chaque joueur est un simple écran d'état sans aucun bouton, et une vue en lecture seule peut être diffusée sur une télé. Comme le téléphone d'un joueur n'est pas un buzzer, un joueur qui se déconnecte n'arrête pas la partie — alors que si l'animateur ou le plateau se déconnecte, si. On rejoint une salle avec un code de quatre lettres ou un QR code.",
     role: "Construit l'architecture temps réel de bout en bout : le contrat d'événements Socket.IO entre serveur et client, les quatre écrans selon le rôle, les chronos par joueur, le cycle de vie des salles et la gestion des reconnexions.",
+    codeNote: "Le code n'est pas public ; la publication LinkedIn montre le jeu en action.",
   },
-  pitchup: {
-    category: "Next.js / plateforme événementielle",
-    summary:
-      "Une plateforme en français pour un programme de coaching en prise de parole et en pitch, avec des pages d'événements et un formulaire de contact fonctionnel.",
-    details:
-      "PitchUp présente une offre de coaching centrée sur la communication et la présentation — pourquoi la communication compte, comment mieux présenter, et comment devenir un orateur confiant et convaincant. Le site couvre le programme, le coaching, les partenaires, les avis et les actualités, avec des pages d'événement sur des routes dynamiques et un formulaire de contact qui envoie de vrais e-mails via une route API Express et Nodemailer.",
-    role: "Développé le frontend Next.js (App Router), les composants de sections et leurs animations, les routes dynamiques des événements et l'API de contact avec l'envoi d'e-mails.",
-  },
-  "gdg-techfest": {
-    category: "Site d'événement / communauté",
-    summary:
-      "Le site de la TechFest 2026 du GDG Monastir — accueil, programme de l'événement, présentation et partenaires, avec Firebase.",
-    details:
-      "Réalisé pour l'événement de la communauté Google Developer Group Monastir. Le site comprend une page d'accueil, le programme de l'événement, une section de présentation et une vitrine des partenaires, relié à Firebase et livré comme une application monopage statique.",
-    role: "Contribué au frontend React et TypeScript : structure des pages, styles, routage et intégration de Firebase, au sein de l'équipe du GDG Monastir.",
-  },
+
+
   printedfeeling: {
     category: "Web full-stack · produit en ligne",
     summary:
@@ -158,10 +175,10 @@ export const projectsFr: Record<string, ProjectText> = {
   promptprotect: {
     category: "Sécurité IA / extension de navigateur",
     summary:
-      "Une extension Chrome qui aide à éviter les fuites accidentelles de secrets et de données personnelles dans les chats d'IA en ligne.",
+      "Une extension Chrome qui vous empêche de coller une clé d'API, une clé privée ou des données personnelles dans ChatGPT, Claude ou Gemini, et propose une version masquée à la place.",
     details:
-      "PromptProtect surveille localement la zone de saisie des chats pris en charge, détecte les secrets probables avant l'envoi, et ajoute une étape de vérification avec plusieurs modes de masquage, l'analyse des pièces jointes et des statistiques qui restent en local.",
-    role: "Un projet TypeScript récent, centré sur des usages de l'IA plus sûrs et sur la sécurité concrète des développeurs.",
+      "PromptProtect surveille la zone de saisie de ChatGPT, Claude et Gemini. Il vérifie le texte au moment du collage puis à l'envoi, et analyse les pièces jointes texte courantes : clés d'API (type OpenAI, AWS, jetons GitHub), JWT et clés privées PEM, affectations de secrets, jetons bearer et chaînes de connexion aux bases de données, e-mails, numéros de téléphone, et vos propres règles regex. Quand quelque chose est détecté, une étape de vérification surligne chaque correspondance et propose trois corrections : une réécriture sûre (la clé devient <OPENAI_API_KEY>), un masquage ou une suppression complète, ou bien « Ignorer une fois et envoyer ». La détection est 100 % locale, l'extension ne tourne que sur une liste de sites autorisés, et ses journaux ne gardent que des compteurs et des noms de règles, jamais le texte sensible.",
+    role: "Conçu et réalisé seul : le moteur de détection et les fonctions de masquage, la détection de la zone de saisie sur chaque site, l'analyse des collages et des pièces jointes, la fenêtre de vérification, le popup avec profils par site, listes d'autorisation, packs de règles et un labo de test de prompts, le panneau latéral et la page de présentation.",
   },
   qnow: {
     category: "Full-stack / mobile / temps réel",
@@ -238,6 +255,16 @@ export const projectsFr: Record<string, ProjectText> = {
 };
 
 export const footnotesFr: Record<string, FootnoteText> = {
+  "gdg-techfest": {
+    title: "Le site de la TechFest 2026 du GDG Monastir",
+    context: "Google Developer Group Monastir · projet d'équipe",
+    note: "Le site de la TechFest 2026 du GDG Monastir : page d'accueil, programme de l'événement, présentation et partenaires, en application monopage React reliée à Firebase. J'ai travaillé sur la structure des pages, les styles, le routage et l'intégration de Firebase. Réalisé pour le club, il n'a donc pas de dépôt public.",
+  },
+  pitchup: {
+    title: "PitchUp",
+    context: "Plateforme web · jamais lancée",
+    note: "Un site en français pour un programme de coaching en prise de parole et en pitch : programme, coaching, partenaires et actualités, des pages d'événement sur des routes dynamiques, et un formulaire de contact qui envoie de vrais e-mails via une route API Express et Nodemailer. Le programme n'a jamais été lancé, il n'y a donc pas de version en ligne.",
+  },
   "wdm-qos": {
     title: "Des règles de priorité pour un réseau optique plein",
     context: "Cours Réseaux optiques et QoS · avec Salsabil Haj Rejeb",

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://azyzex.github.io/AzyzPortfolio/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://azyzex.github.io/AzyzPortfolio/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://azyzex.github.io/AzyzPortfolio/?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://azyzex.github.io/AzyzPortfolio/" />
+  </url>
+  <url>
+    <loc>https://azyzex.github.io/AzyzPortfolio/?lang=fr</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://azyzex.github.io/AzyzPortfolio/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://azyzex.github.io/AzyzPortfolio/?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://azyzex.github.io/AzyzPortfolio/" />
+  </url>
+</urlset>
