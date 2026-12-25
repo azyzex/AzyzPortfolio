@@ -9,6 +9,7 @@ import { Proof } from "./components/Proof";
 import { SkillsTimeline } from "./components/SkillsTimeline";
 import { lazy, Suspense } from "react";
 import { useHashRoute, useRouteScroll } from "./utils/router";
+import { useSmoothAnchors } from "./utils/smoothScroll";
 
 // The project archive is a separate page (#/projects), so it is its own chunk.
 const AllProjects = lazy(() => import("./components/AllProjects").then((mod) => ({ default: mod.AllProjects })));
@@ -16,6 +17,7 @@ const AllProjects = lazy(() => import("./components/AllProjects").then((mod) => 
 export default function App() {
   const route = useHashRoute();
   useRouteScroll(route);
+  useSmoothAnchors();
 
   return (
     <>

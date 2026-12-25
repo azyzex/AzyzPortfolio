@@ -1449,6 +1449,8 @@ export const linkedInRecommendationsUrl =
   "https://www.linkedin.com/in/mohamed-aziz-guenni/details/recommendations/?detailScreenTabIndex=0";
 
 export const recommendations: Recommendation[] = [
+  // Ordered so similar openings ("I had the pleasure...") are never side by
+  // side, including where the loop wraps around.
   {
     name: "Bedis Bensaid",
     role: "Data Scientist | Machine Learning appliqué à la cybersécurité | Analyste SOC (N1) · Ingénierie de détection · Python · MLSecOps | Étudiant en Master Data Science",
@@ -1457,6 +1459,16 @@ export const recommendations: Recommendation[] = [
     source: "LinkedIn",
     date: "Jun 26, 2026",
     image: "assets/recommendations/bedis-bensaid/avatar.webp",
+    profileUrl: linkedInRecommendationsUrl,
+  },
+  {
+    name: "Mohamed Ali Hamroun",
+    role: "Software Engineer | Computer Science",
+    quote:
+      "I've known Mohamed Aziz Guenni since our college days, and what always stood out is his strong technical skills and dedication to his work. He's the kind of person who approaches problems with persistence and creativity, always making sure to deliver solid results. His professionalism and commitment are qualities I truly admire.",
+    source: "LinkedIn",
+    date: "Aug 30, 2025",
+    image: "assets/recommendations/mohamed-ali-hamroun/avatar.webp",
     profileUrl: linkedInRecommendationsUrl,
   },
   {
@@ -1487,16 +1499,6 @@ export const recommendations: Recommendation[] = [
     source: "LinkedIn",
     date: "Sep 13, 2025",
     image: "assets/recommendations/youssef-bouzid/avatar.webp",
-    profileUrl: linkedInRecommendationsUrl,
-  },
-  {
-    name: "Mohamed Ali Hamroun",
-    role: "Software Engineer | Computer Science",
-    quote:
-      "I've known Mohamed Aziz Guenni since our college days, and what always stood out is his strong technical skills and dedication to his work. He's the kind of person who approaches problems with persistence and creativity, always making sure to deliver solid results. His professionalism and commitment are qualities I truly admire.",
-    source: "LinkedIn",
-    date: "Aug 30, 2025",
-    image: "assets/recommendations/mohamed-ali-hamroun/avatar.webp",
     profileUrl: linkedInRecommendationsUrl,
   },
   {

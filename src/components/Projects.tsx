@@ -9,6 +9,7 @@ import { projectHref, routes } from "../utils/router";
 import { fadeUp, softScale, spring, staggerContainer, viewportOnce } from "../utils/motion";
 import { CardVideo } from "./CardVideo";
 import { ContributorList } from "./Contributors";
+import { MoreProjects } from "./MoreProjects";
 import { SectionHeader } from "./SectionHeader";
 
 function ProjectLink({ link }: { link: LinkItem }) {
@@ -118,19 +119,25 @@ export function Projects() {
           title={t.projects.title}
           description={t.projects.description}
         />
-        {github?.href ? (
-          <motion.a
-            className="text-link"
-            href={github.href}
-            target="_blank"
-            rel="noreferrer"
-            whileHover={{ y: -2 }}
-            transition={spring}
-          >
-            {t.projects.viewGithub}
-            <ArrowUpRight size={15} aria-hidden="true" />
+        <div className="section-heading-links">
+          <motion.a className="text-link" href={routes.projects} whileHover={{ y: -2 }} transition={spring}>
+            {t.projects.seeAll(projects.length)}
+            <ArrowRight size={15} aria-hidden="true" />
           </motion.a>
-        ) : null}
+          {github?.href ? (
+            <motion.a
+              className="text-link"
+              href={github.href}
+              target="_blank"
+              rel="noreferrer"
+              whileHover={{ y: -2 }}
+              transition={spring}
+            >
+              {t.projects.viewGithub}
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </motion.a>
+          ) : null}
+        </div>
       </div>
 
       <motion.div className="work-list" variants={staggerContainer}>
@@ -139,18 +146,7 @@ export function Projects() {
         ))}
       </motion.div>
 
-      <motion.div className="work-more" variants={fadeUp}>
-        <motion.a
-          className="button button--primary"
-          href={routes.projects}
-          whileHover={{ y: -3 }}
-          whileTap={{ scale: 0.98 }}
-          transition={spring}
-        >
-          {t.projects.seeAll(projects.length)}
-          <ArrowRight size={17} aria-hidden="true" />
-        </motion.a>
-      </motion.div>
+      <MoreProjects projects={projects} shown={featured} />
     </motion.section>
   );
 }

@@ -11,7 +11,7 @@ import { LanguageSwitch } from "./LanguageSwitch";
 export function Header() {
   const [open, setOpen] = useState(false);
   const { t } = useLanguage();
-  const { navItems, profile } = useContent();
+  const { navItems } = useContent();
 
   return (
     <motion.header
@@ -24,7 +24,6 @@ export function Header() {
         <span className="brand-mark" aria-hidden="true">
           A
         </span>
-        <span>{profile.shortName}</span>
       </motion.a>
 
       <nav className={`nav ${open ? "nav--open" : ""}`} aria-label={t.nav.primary}>

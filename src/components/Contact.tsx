@@ -136,7 +136,7 @@ export function Contact() {
       viewport={viewportOnce}
     >
       <motion.div className="contact-shell" variants={softScale}>
-        <motion.p className="contact-kicker" variants={fadeUp}>
+        <motion.p data-scroll-anchor className="contact-kicker" variants={fadeUp}>
           {t.contact.kicker}
         </motion.p>
         <motion.h2 id="contact-title" variants={fadeUp}>

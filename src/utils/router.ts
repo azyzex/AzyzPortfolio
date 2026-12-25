@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { destination } from "./smoothScroll";
 
 /**
  * A deliberately tiny hash router — the site has two views, so react-router
@@ -62,7 +63,7 @@ export function useRouteScroll(route: AppRoute) {
     if (route === "home" && hash && !hash.startsWith("#/")) {
       const target = document.getElementById(hash.slice(1));
       if (target) {
-        target.scrollIntoView();
+        window.scrollTo({ top: destination(target), behavior: "instant" });
         return;
       }
     }
