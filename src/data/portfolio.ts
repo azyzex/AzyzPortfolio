@@ -170,7 +170,7 @@ export const profile = {
   intro:
     "I design, automate and secure infrastructure, then break it on purpose to prove it holds. I also build web and mobile apps.",
   bio:
-    "I am a Professional Master's student in Network Expertise (network and information systems security) at ISIMa, with a Bachelor's in Computer Engineering earned with high honours. I design, automate and secure infrastructure, then test it under real failure and load to prove it holds: replicated storage on Kubernetes, a network operations twin, runtime threat detection, a storage cluster I broke on purpose.",
+    "I am a Professional Master's student in Network Expertise (network and information systems security) at ISIMa, with a Bachelor's in Computer Engineering and a final-year project defended with high honours. I design, automate and secure infrastructure, then test it under real failure and load to prove it holds: replicated storage on Kubernetes, a network operations twin, runtime threat detection, a storage cluster I broke on purpose.",
   personalNote:
     "I don't call something done until I have measured it: a server killed mid-test, a disk pulled out, a load test running while it happens. I also build web and mobile apps: React and Next.js sites, React Native and Flutter apps, APIs and dashboards, from a live e-commerce site to a real-time multiplayer game. That's how I started, and I still do it.",
   availability:
@@ -1218,7 +1218,7 @@ export const education: TimelineItem[] = [
     organization: "Higher Institute of Computer Science of Mahdia",
     date: "Sep 2022 - Jun 2025",
     summary:
-      "Specialized in Embedded Systems and Internet of Things, graduating with high honors.",
+      "Specialized in Embedded Systems and Internet of Things, with a final-year project defended with high honours (17/20).",
     points: [
       "Activities included Digital Media Coordinator of ISIMa's Elite Council Entourage Club.",
       "Built practical projects across mobile, web, AI, IoT, and embedded systems.",

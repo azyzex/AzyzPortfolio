@@ -27,7 +27,7 @@ type FootnoteText = {
 export const profileFr = {
   title: "Réseaux & sécurité des infrastructures",
   location: "Grombalia, Nabeul, Tunisie",
-  bio: "Je suis en Mastère Professionnel Expert Réseau (sécurité des réseaux et des systèmes d'information) à l'ISIMa, diplômé en Génie Informatique avec mention Très Bien. Je conçois, automatise et sécurise des infrastructures, puis je les mets à l'épreuve en conditions réelles de panne et de charge pour prouver qu'elles tiennent : un stockage répliqué sur Kubernetes, un jumeau des opérations réseau, la détection de menaces à l'exécution, un cluster de stockage cassé exprès.",
+  bio: "Je suis en Mastère Professionnel Expert Réseau (sécurité des réseaux et des systèmes d'information) à l'ISIMa, diplômé en Génie Informatique avec un PFE soutenu avec mention Très Bien. Je conçois, automatise et sécurise des infrastructures, puis je les mets à l'épreuve en conditions réelles de panne et de charge pour prouver qu'elles tiennent : un stockage répliqué sur Kubernetes, un jumeau des opérations réseau, la détection de menaces à l'exécution, un cluster de stockage cassé exprès.",
   personalNote:
     "Je ne considère pas un projet comme terminé tant que je ne l'ai pas mesuré : un serveur coupé en plein test, un disque arraché, un test de charge qui tourne pendant ce temps. Je développe aussi des applications web et mobiles : des sites React et Next.js, des applications React Native et Flutter, des API et des tableaux de bord, d'un site e-commerce en production à un jeu multijoueur en temps réel. C'est par là que j'ai commencé, et je continue.",
   availability:
